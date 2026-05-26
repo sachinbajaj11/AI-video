@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Counter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@700;800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.6.2/countUp.umd.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            background: transparent;
+            position: relative;
+        }
+
+        .motion-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at 50% 30%, 
+                #1a2a3a 0%, 
+                #0a0f14 60%, 
+                #000000 100%
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle, rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
+            background-size: 60px 60px;
+            opacity: 0.3;
+            animation: particleDrift 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes particleDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -20px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .gradient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 212, 255, 0.05) 0%,
+                rgba(139, 92, 246, 0.03) 50%,
+                rgba(0, 212, 255, 0.05) 100%
+            );
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            position: relative;
+            background: rgba(10, 15, 25, 0.8);
+            backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 48px;
+            padding: 100px 80px;
+            text-align: center;
+            width: 700px;
+            box-shadow:
+                0 40px 100px rgba(0, 0, 0, 0.8),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: scale(0.85);
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 212, 255, 0.3),
+                rgba(139, 92, 246, 0.2),
+                rgba(0, 212, 255, 0.3)
+            );
+            border-radius: 49px;
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.4;
+        }
+
+        .counter-display {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 200px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1;
+            margin: 0;
+            padding: 0;
+            letter-spacing: -0.05em;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.4));
+        }
+
+        .label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-top: 20px;
+        }
+
+        .glow-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent,
+                #00d4ff,
+                transparent
+            );
+            filter: blur(60px);
+            opacity: 0.2;
+            z-index: -1;
+            animation: rotate 6s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .motion-blur-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+        }
+    </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+    <div class="motion-container">
+        <div class="particles"></div>
+        <div class="gradient-overlay"></div>
+        
+        <div class="glass-panel">
+            <div class="counter-display">
+                <div class="number" id="counter">0%</div>
+                <div class="glow-ring"></div>
+            </div>
+            <div class="label" id="label">Average Growth</div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const counterEl = document.getElementById('counter');
+            
+            // CountUp.js Configuration
+            const counter = new countUp.CountUp('counter', 50, {
+                duration: 1.4,
+                suffix: '%',
+                useEasing: true,
+                useGrouping: true,
+                // Custom easing to match cinematic feel
+                easingFn: (t, b, c, d) => {
+                    return c * ((t = t / d - 1) * t * t + 1) + b;
+                }
+            });
+
+            // GSAP Timeline for Entrance and Sequencing
+            const tl = gsap.timeline();
+
+            // 1. Entrance: Fade in and Scale Pop (0s - 0.3s)
+            tl.to('.glass-panel', {
+                opacity: 1,
+                scale: 1,
+                duration: 0.3,
+                ease: "back.out(1.2)"
+            });
+
+            // 2. Main Animation: Trigger Counter (Starts at 0.3s)
+            tl.add(() => {
+                counter.start();
+            }, 0.3);
+
+            // 3. Subtle Label Entrance
+            tl.from('.label', {
+                y: 40,
+                opacity: 0,
+                duration: 0.6,
+                ease: "power3.out"
+            }, 0.5);
+
+            // 4. Emphasis: Slight expansion during counting
+            tl.to('.number', {
+                scale: 1.05,
+                duration: 0.7,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.inOut"
+            }, 0.3);
+
+            // 5. Final Hold Glow (1.7s marks end of count, hold for remainder)
+            tl.to('.number', {
+                filter: 'drop-shadow(0 0 50px rgba(0, 212, 255, 0.8))',
+                duration: 0.5,
+                ease: "power2.out"
+            }, 1.6);
+
+            // Total duration control: 2.66s
+            tl.to({}, { duration: 0.96 }); // Padding to hit exact timing
+        });
+    </script>
+</body>
+</html>

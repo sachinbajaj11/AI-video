@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge GPT Motion Graphic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+    }
+
+    .motion-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        ellipse at top center, 
+        #0a192f 0%, 
+        #020617 40%, 
+        #000000 100%
+      );
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(0, 212, 255, 0.15) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.5;
+      animation: particleDrift 30s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(0, 212, 255, 0.05) 0%,
+        rgba(15, 23, 42, 0) 50%,
+        rgba(0, 212, 255, 0.05) 100%
+      );
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .glass-panel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(40px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 48px;
+      box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      padding: 100px 80px;
+      width: 800px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-wrapper {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-halo {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.25) 0%, rgba(0, 212, 255, 0) 70%);
+      filter: blur(40px);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .spark-svg {
+      width: 300px;
+      height: 300px;
+      z-index: 1;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+    }
+
+    .spark-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .headline {
+      font-family: 'Space Grotesk', 'Helvetica Bold', sans-serif;
+      font-size: 80pt;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    .sub-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      color: #00D4FF;
+      margin-top: 20px;
+      letter-spacing: 0.4em;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+  </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+  <div class="motion-container">
+    <div class="particles"></div>
+    <div class="gradient-overlay"></div>
+    
+    <div class="glass-panel">
+      <div class="icon-wrapper" id="iconBox">
+        <div class="icon-halo"></div>
+        <svg viewBox="0 0 300 300" class="spark-svg">
+          <path class="spark-path" id="spark" d="M 150 20 C 160 120 180 140 280 150 C 180 160 160 180 150 280 C 140 180 120 160 20 150 C 120 140 140 120 150 20 Z" />
+        </svg>
+      </div>
+      <div class="headline">CHALLENGE GPT</div>
+      <div class="sub-label">Intelligence Active</div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const sparkPath = document.querySelector('#spark');
+      const pathLength = sparkPath.getTotalLength();
+      
+      // Initialize path for drawing
+      gsap.set(sparkPath, {
+        strokeDasharray: pathLength,
+        strokeDashoffset: pathLength
+      });
+
+      const tl = gsap.timeline();
+
+      // Entrance sequence
+      tl.from('.glass-panel', {
+        scale: 0.9,
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        ease: 'power3.out'
+      })
+      .to(sparkPath, {
+        strokeDashoffset: 0,
+        duration: 0.5,
+        ease: 'power2.out'
+      }, '-=0.4')
+      .from('.icon-wrapper', {
+        scale: 0.5,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'back.out(1.7)'
+      }, '-=0.5')
+      .from('.headline', {
+        y: 40,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power4.out'
+      }, '-=0.2')
+      .from('.sub-label', {
+        opacity: 0,
+        y: 10,
+        duration: 0.4
+      }, '-=0.2');
+
+      // Breathing Pulse (Infinite)
+      gsap.to('.icon-wrapper', {
+        scale: 1.05,
+        duration: 1.0,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      gsap.to('.icon-halo', {
+        opacity: 0.4,
+        scale: 1.2,
+        duration: 1.0,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      // Maintain active state
+      // Animation duration ~2.78s total cycle logic
+      gsap.delayedCall(2.78, () => {
+        // Holding static for the end of the duration
+      });
+    });
+  </script>
+</body>
+</html>

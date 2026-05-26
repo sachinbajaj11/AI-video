@@ -1,0 +1,33 @@
+{
+  "counter": {
+    "entrance": {
+      "file": "fast_in.wav",
+      "offset": 0.0,
+      "volume": 0.7
+    }
+  },
+
+  "highlight": {
+    "entrance": {
+      "file": "highlight_sweep.wav",
+      "offset": 0.1,
+      "volume": 0.5
+    }
+  },
+
+  "icon": {
+    "entrance": {
+      "file": "in.wav",
+      "offset": 0.0,
+      "volume": 0.6
+    }
+  },
+
+  "chart": {
+    "main": {
+      "file": "image.wav",
+      "offset": 0.2,
+      "volume": 0.6
+    }
+  }
+}

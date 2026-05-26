@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Workflow Chart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+    }
+
+    .motion-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        ellipse at top center, 
+        #1e3a5f 0%, 
+        #0f1923 40%, 
+        #000000 100%
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+      animation: particleDrift 25s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.1) 0%,
+        rgba(139, 92, 246, 0.08) 50%,
+        rgba(236, 72, 153, 0.1) 100%
+      );
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .glass-panel {
+      position: relative;
+      background: rgba(15, 20, 30, 0.85);
+      backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 40px;
+      padding: 100px 60px;
+      width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(
+        135deg,
+        rgba(48, 209, 88, 0.4),
+        rgba(59, 130, 246, 0.3),
+        rgba(48, 209, 88, 0.4)
+      );
+      border-radius: 42px;
+      z-index: -1;
+      opacity: 0.3;
+      filter: blur(20px);
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.4; }
+    }
+
+    .flow-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+    }
+
+    .box {
+      font-family: 'Inter', sans-serif;
+      font-size: 66px; /* 50pt */
+      font-weight: 500;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      padding: 40px 80px;
+      border-radius: 20px;
+      min-width: 400px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .arrow-container {
+      height: 140px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .arrow-svg {
+      width: 80px;
+      height: 140px;
+      overflow: visible;
+    }
+
+    .arrow-path {
+      stroke: #30D158;
+      stroke-width: 8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 12px rgba(48, 209, 88, 0.8));
+    }
+
+    .label-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 60px;
+    }
+  </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+  <div class="motion-container">
+    <div class="particles"></div>
+    <div class="gradient-overlay"></div>
+    
+    <div class="glass-panel">
+      <div class="label-sub">Workflow Visualization</div>
+      
+      <div class="flow-wrapper">
+        <div class="box" id="task">Task</div>
+        
+        <div class="arrow-container">
+          <svg class="arrow-svg" viewBox="0 0 100 140">
+            <path class="arrow-path" id="path1" d="M50 0 L50 130 M30 110 L50 130 L70 110" />
+          </svg>
+        </div>
+
+        <div class="box" id="agent">Agent</div>
+
+        <div class="arrow-container">
+          <svg class="arrow-svg" viewBox="0 0 100 140">
+            <path class="arrow-path" id="path2" d="M50 0 L50 130 M30 110 L50 130 L70 110" />
+          </svg>
+        </div>
+
+        <div class="box" id="result">Result</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const paths = document.querySelectorAll('.arrow-path');
+      
+      // Initialize paths for drawing animation
+      paths.forEach(path => {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+      });
+
+      const tl = gsap.timeline();
+
+      // Entrance animation
+      tl.from('.glass-panel', {
+        duration: 0.8,
+        y: 100,
+        opacity: 0,
+        ease: "power4.out"
+      })
+      .from('.label-sub', {
+        duration: 0.6,
+        opacity: 0,
+        y: 20,
+        ease: "power2.out"
+      }, "-=0.4")
+      
+      // Step 1: Task
+      .to('#task', {
+        duration: 0.4,
+        opacity: 1,
+        scale: 1,
+        ease: "back.out(1.7)"
+      }, "-=0.2")
+
+      // Step 2: Arrow 1
+      .to('#path1', {
+        duration: 0.6,
+        strokeDashoffset: 0,
+        ease: "power2.inOut"
+      })
+
+      // Step 3: Agent
+      .to('#agent', {
+        duration: 0.4,
+        opacity: 1,
+        scale: 1,
+        ease: "back.out(1.7)"
+      }, "-=0.2")
+
+      // Step 4: Arrow 2
+      .to('#path2', {
+        duration: 0.6,
+        strokeDashoffset: 0,
+        ease: "power2.inOut"
+      })
+
+      // Step 5: Result
+      .to('#result', {
+        duration: 0.4,
+        opacity: 1,
+        scale: 1,
+        ease: "back.out(1.7)"
+      }, "-=0.2");
+
+      // Hold and Exit (Timed to match ~2.52 seconds)
+      tl.to({}, { duration: 0.5 }); // Static hold
+      
+      tl.to('.motion-container', {
+        duration: 0.4,
+        opacity: 0,
+        filter: "blur(20px)",
+        ease: "power2.in"
+      });
+    });
+  </script>
+</body>
+</html>

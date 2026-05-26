@@ -1,0 +1,108 @@
+[
+  {
+    "index": 1,
+    "start": 4.04,
+    "end": 6.5,
+    "duration": 2.46,
+    "narration": "AI contributes 31 % to the global GDP.",
+    "style": "Data Visualization",
+    "original_prompt": "An graph which rises from 0 to 31% and it have GDP written at X-axis and at Y-axis it have AI written. the line should be very glowing and the background should have grid lines.",
+    "intent": {
+      "core_visual": "A vibrant, neon-cyan glowing line surges upward across a dark digital grid, terminating at a prominent 31% data point.",
+      "animation_category": "line-chart",
+      "scene_description": "A sleek, dark-themed viewport featuring a 2D coordinate system with 'AI' on the Y-axis and 'GDP' on the X-axis. The background is a subtle, deep-blue technical grid with a high-intensity glowing line graph acting as the central focal point.",
+      "animation_arc": "0-20%: Grid and axis labels fade in quickly | 20-80%: Glowing line draws along a bezier path while numeric counter climbs to 31% | 80-100%: Line tip pulses and final value holds with a soft bloom effect.",
+      "typography": {
+        "present": true,
+        "content": "AI, GDP, 31%",
+        "hierarchy": "31% is the largest hero text, followed by the AI and GDP axis labels in a smaller, secondary weight."
+      },
+      "color_palette": {
+        "primary": "#00F2FF",
+        "secondary": "#FFFFFF",
+        "accent": "#3D5AFE",
+        "background": "#050A0F",
+        "rationale": "High-contrast neon cyan against a deep dark background creates a futuristic 'Cyberpunk' tech aesthetic that emphasizes AI's modern impact."
+      },
+      "motion_feel": "smooth-ease",
+      "key_moments": [
+        {
+          "at_percent": 0,
+          "description": "The dark grid is visible with 'AI' and 'GDP' labels at 20% opacity; no line is present."
+        },
+        {
+          "at_percent": 50,
+          "description": "The neon line is halfway across the screen, glowing intensely, with the percentage counter rapidly ticking through the mid-teens."
+        },
+        {
+          "at_percent": 100,
+          "description": "The line reaches its peak at the 31% mark, '31%' is fully illuminated, and a subtle chromatic aberration effect frames the edges."
+        }
+      ],
+      "avoid": "Thin, non-glowing lines that look like Excel exports, static numbers without counters, and distracting background colors that reduce the legibility of the neon."
+    },
+    "remotion_spec": "## Component Overview\n**Component Name:** `AIGDPChart`\n**Description:** This component renders a high-fidelity data visualization featuring a neon-cyan glowing line graph on a dark technical grid. The visual results in a sleek, cinematic \"cyberpunk\" aesthetic where a line surges from the origin to a peak of 31%, accompanied by a synchronized digital counter and glowing axis labels.\n\n## Canvas and Setup\n- **Dimensions:** 1920x1080\n- **Background:** Solid color `#050A0F`\n- **Total frames:** 73\n- **FPS:** 30\n- **Coordinate System:** Origin (0,0) at top-left. Graph bounds: X-axis from 460px to 1460px, Y-axis from 800px down to 200px.\n\n## Visual Layers (back to front)\n1.  **Background:** `rect`, 1920x1080, color `#050A0F`.\n2.  **Grid Lines:** `SVG Path`, 1000x600px area (centered), stroke `#1A2634`, stroke-width 2px. Grid cells are 100x100px.\n3.  **X-Axis Label (GDP):** `Text`, Position (1460, 860), color `#FFFFFF`.\n4.  **Y-Axis Label (AI):** `Text`, Position (400, 200), color `#FFFFFF`.\n5.  **Data Line:** `SVG Path` (Bezier Curve), starts at (460, 800), control point (960, 800), ends at (1460, 552). Color `#00F2FF`, stroke-width 8px.\n6.  **Line Glow:** Duplicate of Data Line with `filter: blur(12px) brightness(1.5)`, stroke-width 12px, color `#00F2FF`.\n7.  **Data Point Dot:** `Circle`, radius 12px, Position (1460, 552), color `#00F2FF`, box-shadow `0 0 20px #00F2FF`.\n8.  **Hero Percentage:** `Text`, Position (1460, 500), centered horizontally above the data point, color `#00F2FF`.\n\n## Animation Sequence\n- **[frames 0 to 15]** `Grid Lines` & `Axis Labels`: opacity from 0 to 1.0. \n  - Easing: `Easing.out(Easing.quad)`\n- **[frames 15 to 60]** `Data Line` (strokeDashoffset): from 100% to 0%. \n  - Easing: `Easing.bezier(0.33, 1, 0.68, 1)`\n- **[frames 15 to 60]** `Hero Percentage` (numeric value): from 0 to 31.\n  - Easing: `Easing.out(Easing.cubic)`\n- **[frames 15 to 60]** `Data Point Dot`: position follows the leading edge of the `Data Line` path.\n- **[frames 55 to 73]** `Hero Percentage` & `Data Line`: `filter: drop-shadow(0 0 15px #00F2FF)` from 0px spread to 25px spread.\n  - Easing: `spring({damping: 12, stiffness: 100, mass: 0.5})`\n- **[frames 60 to 73]** `Hero Percentage` (scale): from 1.0 to 1.15.\n  - Easing: `spring({damping: 10, stiffness: 120})`\n\n## Typography Details\n- **Hero Text (31%):**\n  - Font: Inter (or sans-serif), Weight: 900\n  - Size: 180px\n  - Color: `#00F2FF`\n  - Letter-spacing: -4px\n- **Axis Labels (AI, GDP):**\n  - Font: Inter (or sans-serif), Weight: 700\n  - Size: 48px\n  - Color: `#FFFFFF`\n  - Letter-spacing: 2px\n\n## Hero Frame (Frame 47)\n- **Data Line:** Path is 71% drawn (approx. 710px along its length). Current leading tip coordinate is (1170, 712).\n- **Hero Percentage:** Number displays \"22\" with an opacity of 1.0.\n- **Glow Effect:** The line has a 12px cyan blur filter applied.\n- **Opacity:** All grid lines and axis labels are at 1.0 opacity.\n- **Scale:** Hero text \"22\" is at 1.0 scale (has not yet begun the final spring pop).\n- **Positioning:** The Data Point Dot is centered exactly at (1170, 712).\n\n## Implementation Notes\n- **Remotion APIs:** Use `useCurrentFrame`, `useVideoConfig`, `interpolate`, and `spring`.\n- **Packages:** Use `lucide-react` for any UI icons if needed, but primary rendering should be native `SVG` for the path animation.\n- **Path Calculation:** Use the `SVGPathElement.getPointAtLength()` logic or a cubic bezier formula to ensure the Data Point Dot exactly follows the `strokeDashoffset` of the line.\n- **Edge Cases:** \n  - Ensure the percentage counter uses `Math.floor()` to prevent decimal flickers.\n  - The \"31%\" string must be concatenated after the interpolation: `${Math.floor(val)}%`.\n  - Apply `stroke-linecap: round` and `stroke-linejoin: round` to the SVG path to prevent sharp artifacts during the draw-in.",
+    "render": {
+      "component": "Scene001AnGraphWhichRisesFrom0To31AndItHaveGdpWr099585",
+      "file": "S001.tsx",
+      "fps": 30,
+      "durationInFrames": 73,
+      "width": 1080,
+      "height": 1920,
+      "success": true
+    }
+  },
+  {
+    "index": 3,
+    "start": 8.94,
+    "end": 10.34,
+    "duration": 1.4,
+    "narration": "First, master AI tools.",
+    "style": "Kinetic Typography",
+    "original_prompt": "An paper having written like 1st Master AI tools",
+    "intent": {
+      "core_visual": "A high-textured cream paper sheet slams into frame as bold charcoal typography rapidly constructs the phrase '1st MASTER AI TOOLS'.",
+      "animation_category": "text-reveal",
+      "scene_description": "A macro-shot of a heavy-grain paper stock angled slightly in 3D space against a deep dark-grey void. The text '1st' sits large at the top-left, while 'Master AI tools' fills the center in a striking, modern bold font. Subtle dust particles and light film grain overlay the paper to add tactile depth.",
+      "animation_arc": "0-30%: Paper sheet zooms into center with a heavy motion-blurred snap while '1st' impacts; 30-70%: The words 'MASTER', 'AI', and 'TOOLS' pop-scale into existence sequentially with 15% overshoot; 70-100%: A final slow-motion camera drift forward with a high-frequency texture jitter.",
+      "typography": {
+        "present": true,
+        "content": "1st MASTER AI TOOLS",
+        "hierarchy": "'1st' is the largest graphic anchor; 'MASTER AI TOOLS' is the secondary bold emphasis."
+      },
+      "color_palette": {
+        "primary": "#1A1A1A",
+        "secondary": "#F4F1EA",
+        "accent": "#007AFF",
+        "background": "#0D0D0D",
+        "rationale": "The off-white paper and charcoal ink provide an organic, tactile feel, while the electric blue accent on 'AI' bridges the gap between traditional 'mastery' and modern technology."
+      },
+      "motion_feel": "snappy",
+      "key_moments": [
+        {
+          "at_percent": 0,
+          "description": "Blurred paper edge enters frame from bottom-right at high velocity."
+        },
+        {
+          "at_percent": 50,
+          "description": "Paper is static; '1st' and 'MASTER' are locked; 'AI TOOLS' is mid-scale-up with a blue glow."
+        },
+        {
+          "at_percent": 100,
+          "description": "Full composition is visible with a slight rhythmic pulse and subtle paper grain animation."
+        }
+      ],
+      "avoid": "Slow cross-fades, generic cursive 'handwriting' fonts, or flimsy thin paper textures that lack physical weight."
+    },
+    "remotion_spec": "## Component Overview\n**Component name:** `MasterAIToolsScene`\n**Visual Summary:** A high-impact kinetic typography animation featuring a heavy-duty textured paper sheet that slams into a dark void from the bottom-right. The composition uses high-contrast charcoal-on-cream colors. The text \"1st MASTER AI TOOLS\" is revealed through physical, spring-based scale transitions with physical overshoot, concluding with a macro-lens camera drift that highlights the paper grain.\n\n## Canvas and Setup\n- **Dimensions:** 1920x1080\n- **Background:** #0D0D0D\n- **Total frames:** 42\n- **FPS:** 30\n\n## Visual Layers (back to front)\n1.  **Background:** Color #0D0D0D, 1920x1080px.\n2.  **Film Grain:** Noise texture overlay, 1920x1080px, opacity 0.08, mix-blend-mode: overlay.\n3.  **Paper Sheet:** Container div, 1400x800px, color #F4F1EA, position centered (960, 540). Includes a 2px solid border of #E5E2D9 and a box-shadow of `0 40px 100px rgba(0,0,0,0.5)`. Texture is a high-frequency CSS `feTurbulence` SVG filter.\n4.  **Text \"1st\":** Typography layer, position top-left of paper (x: 120, y: 150). \n5.  **Text Group \"MASTER AI TOOLS\":** Typography layer, position center-bottom of paper (x: 700, y: 550).\n6.  **Blue Glow:** Radial gradient #007AFF, 400x400px, opacity 0.15, centered behind the word \"AI\" during its entrance.\n\n## Animation Sequence\n- [frames 0 to 12] element **\"Paper Sheet\"**: `translateY` from 1200 to 0\n- [frames 0 to 12] element **\"Paper Sheet\"**: `translateX` from 800 to 0\n- [frames 0 to 12] element **\"Paper Sheet\"**: `rotateZ` from 15 to 0\n- [frames 0 to 12] element **\"Paper Sheet\"**: `scale` from 1.8 to 1.0\n- [frames 0 to 12] element **\"1st\"**: `opacity` from 0 to 1\n- [frames 13 to 24] element **\"MASTER\"**: `scale` from 0 to 1\n- [frames 18 to 29] element **\"AI\"**: `scale` from 0 to 1\n- [frames 23 to 34] element **\"TOOLS\"**: `scale` from 0 to 1\n- [frames 30 to 42] element **\"Camera\" (Composition root)**: `scale` from 1.0 to 1.04\n- [frames 30 to 42] element **\"Paper Sheet\"**: `translateX` jitter using `Math.sin(frame) * 0.5`\n\n**Easing Configs:**\n- **Paper Slam:** `spring({ frame, fps, damping: 14, stiffness: 120, mass: 1.2 })`\n- **Text Pop-Scale:** `spring({ frame: f - delay, fps, damping: 10, stiffness: 200, mass: 0.8 })` (Produces 15% overshoot)\n- **Camera Drift:** `interpolate(frame, [30, 42], [1, 1.04], { extrapolateRight: 'clamp' })`\n\n## Typography Details\n- **Font family:** 'Inter', system-ui, sans-serif\n- **\"1st\":** 480px, Weight 900 (Black), #1A1A1A, Letter-spacing -15px.\n- **\"MASTER AI TOOLS\":** 160px, Weight 700 (Bold), #1A1A1A, Letter-spacing -2px, Text-transform: uppercase.\n- **Accent Highlight:** The word \"AI\" switches color from #1A1A1A to #007AFF between frames 20 and 25.\n\n## Hero Frame (Frame 27)\n- **Paper Sheet:** Fully centered at 960x540. Rotation is 0.\n- **\"1st\":** Fully visible, scale 1.0, opacity 1.0.\n- **\"MASTER\":** Fully visible, scale 1.0.\n- **\"AI\":** Currently at scale 1.12 (in the middle of its 15% overshoot bounce). Color is mid-transition to #007AFF.\n- **\"TOOLS\":** Visible at scale 0.45, opacity 0.6 (entering the frame).\n- **Global:** A motion blur of 4px is applied specifically to the \"TOOLS\" word as it scales up.\n\n## Implementation Notes\n- **Remotion APIs:** `spring`, `interpolate`, `AbsoluteFill`, `useCurrentFrame`, `useVideoConfig`.\n- **CSS Techniques:** Use `transform-style: preserve-3d` on the container to ensure the initial slam uses `perspective(1000px)`.\n- **Packages:** None required; standard Remotion core is sufficient.\n- **Edge Cases:** Ensure the \"1st\" text does not overflow the paper boundaries on smaller viewports; use `clamp` for font sizing or a fixed container width.\n- **Texture:** Implement paper texture using a SVG filter: \n  ```html\n  <filter id='noise'>\n    <feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch' />\n  </filter>\n  ```\n- **Performance:** Memoize the noise filter SVG to prevent re-renders every frame.",
+    "render": {
+      "component": "Scene003AnPaperHavingWrittenLike1stMasterAiTools5d0c40",
+      "file": "S003.tsx",
+      "fps": 30,
+      "durationInFrames": 42,
+      "width": 1080,
+      "height": 1920,
+      "success": true
+    }
+  }
+]

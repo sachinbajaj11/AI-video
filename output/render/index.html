@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Timeline Scene Player</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+    }
+
+    iframe.scene,
+    img.scene-image {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      border: none;
+      object-fit: cover;
+      background: transparent;
+    }
+
+    #timer {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      font-family: monospace;
+      font-size: 12px;
+      color: white;
+      opacity: 0.6;
+      z-index: 9999;
+    }
+
+    #error {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      color: red;
+      font-family: monospace;
+      font-size: 12px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="timer">Time: 0.00s</div>
+<div id="error"></div>
+
+<script>
+(async function () {
+  const stage = document.getElementById("stage");
+  const timerEl = document.getElementById("timer");
+  const errorEl = document.getElementById("error");
+
+  let currentIndex = -1;
+  let currentElement = null;
+  let isLoading = false;
+
+  // ================= TIME =================
+  function getTime() {
+    return typeof window.__FORCE_TIME__ === "number"
+      ? window.__FORCE_TIME__
+      : performance.now() / 1000;
+  }
+
+  // ================= LOAD PLAN =================
+  let plan;
+  try {
+    const res = await fetch("../edit_plan_enhanced.json", { cache: "no-store" });
+    plan = await res.json();
+  } catch (err) {
+    errorEl.textContent = err.message;
+    return;
+  }
+
+  const scenes = plan
+    .filter(s => typeof s.start === "number" && typeof s.end === "number")
+    .sort((a, b) => a.start - b.start);
+
+  // ================= CLEANUP =================
+  function clearStage() {
+    if (currentElement) {
+      currentElement.remove();
+      currentElement = null;
+    }
+  }
+
+  // ================= LOAD IMAGE =================
+  function loadImageScene(scene) {
+    const img = document.createElement("img");
+    img.className = "scene-image";
+
+    // IMPORTANT: assets are relative to project root, not render/index.html
+    img.src = scene.image.asset.local_path
+      .replace(/^.*?assets/, "../../assets");
+
+    img.style.opacity = scene.image.opacity ?? 1;
+
+    stage.appendChild(img);
+    currentElement = img;
+  }
+
+  // ================= LOAD IFRAME =================
+  async function loadIframeScene(scene) {
+    let resolveReady;
+    let timeoutId;
+
+    const readyPromise = new Promise(resolve => (resolveReady = resolve));
+
+    function onMessage(e) {
+      if (e.data?.type === "SCENE_READY") {
+        window.removeEventListener("message", onMessage);
+        clearTimeout(timeoutId);
+        resolveReady();
+      }
+    }
+
+    window.addEventListener("message", onMessage);
+
+    const iframe = document.createElement("iframe");
+    iframe.className = "scene";
+    iframe.src = scene.file;
+
+    stage.appendChild(iframe);
+
+    await Promise.race([
+      readyPromise,
+      new Promise(resolve => {
+        timeoutId = setTimeout(() => {
+          window.removeEventListener("message", onMessage);
+          resolve();
+        }, 2000);
+      })
+    ]);
+
+    currentElement = iframe;
+  }
+
+  // ================= LOAD SCENE =================
+  async function loadScene(index) {
+    clearStage();
+
+    const scene = scenes[index];
+    if (!scene) return;
+
+    if (scene.image?.use === true) {
+      loadImageScene(scene);
+      return;
+    }
+
+    if (scene.file) {
+      await loadIframeScene(scene);
+    }
+  }
+
+  // ================= MAIN LOOP =================
+  async function update() {
+    const now = getTime();
+    timerEl.textContent = `Time: ${now.toFixed(2)}s`;
+
+    let nextIndex = -1;
+    for (let i = 0; i < scenes.length; i++) {
+      if (now >= scenes[i].start && now < scenes[i].end) {
+        nextIndex = i;
+        break;
+      }
+    }
+
+    if (nextIndex !== currentIndex && !isLoading) {
+      isLoading = true;
+      currentIndex = nextIndex;
+
+      if (currentIndex !== -1) {
+        await loadScene(currentIndex);
+      } else {
+        clearStage();
+      }
+
+      isLoading = false;
+    }
+
+    // send time to iframe scenes only
+    if (
+      currentElement &&
+      currentElement.tagName === "IFRAME" &&
+      currentIndex !== -1
+    ) {
+      const localTime = now - scenes[currentIndex].start;
+      currentElement.contentWindow?.postMessage(
+        { type: "SET_TIME", time: localTime },
+        "*"
+      );
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  requestAnimationFrame(update);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+[
+  {
+    "sentence_id": 0,
+    "start": 0.0,
+    "end": 2.66,
+    "text": "On average there is 50 % growth in",
+    "motion": {
+      "type": "counter",
+      "prompt": "[INITIAL STATE] Counter starts at 0%, opacity 0%, scale 85%, positioned at exact center (x=540, y=960). [ENTRANCE] Fades in to 100% opacity over 0.3s while scaling to 100% using an elastic ease-out for a 'pop' effect. [MAIN ANIMATION] Number animates from 0% to 50% over 1.4s using a smooth cubic ease-in-out; digits roll vertically like a slot machine with motion blur. [ACTIVE STATE] Displays as ultra-bold white '50%' in 150pt Montserrat, featuring a subtle 4px cyan outer glow (#00D4FF). [EXIT/HOLD] Holds static for the remaining 0.96s to emphasize the metric. [STYLE NOTES] Clean modern aesthetic, no background, high contrast against dark canvas.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null,
+    "file": "scene_00.html",
+    "render": {
+      "mode": "fullscreen",
+      "width": 1080,
+      "height": 1920,
+      "duration": 2.66,
+      "theme": "dark",
+      "alignment": "top"
+    }
+  },
+  {
+    "sentence_id": 1,
+    "start": 2.66,
+    "end": 4.98,
+    "text": "data science and machine learning language. So",
+    "motion": {
+      "type": "highlight",
+      "prompt": "[INITIAL STATE] Two text blocks 'DATA SCIENCE' and 'MACHINE LEARNING' positioned stacked vertically at center, 0% opacity. [ENTRANCE] First block fades in at 0.1s with a 30px upward slide; second block follows at 0.4s with identical easing (ease-out). [MAIN ANIMATION] At 1.2s, a vibrant teal (#30D158) selection box expands from the center of each phrase to highlight them, lasting 0.6s. [ACTIVE STATE] Text displayed in 90pt Inter Semi-Bold, white, with teal background highlights (20px padding, rounded corners). [EXIT/HOLD] Holds static until 4.6s, then both blocks fade out together over 0.3s. [STYLE NOTES] Professional editorial style, clean lines, no shadows.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null,
+    "file": "scene_01.html",
+    "render": {
+      "mode": "fullscreen",
+      "width": 1080,
+      "height": 1920,
+      "duration": 2.3200000000000003,
+      "theme": "dark",
+      "alignment": "top"
+    }
+  },
+  {
+    "sentence_id": 2,
+    "start": 4.98,
+    "end": 7.14,
+    "text": "how can you benefit from it? First",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 3,
+    "start": 7.14,
+    "end": 9.92,
+    "text": "Master Challenge GPT is",
+    "motion": null,
+    "image": {
+      "use": true,
+      "type": "logo",
+      "image_reason": "logo",
+      "query": "A cinematic, premium 3D rendering of the OpenAI GPT logo, presented as a floating glass sculpture with a translucent teal-to-white gradient core. The logo is perfectly centered against a minimalist, deep matte black background that absorbs light. Soft, volumetric lighting from above creates a subtle caustic light effect through the glass, while a sharp cyan rim light defines the geometric curves of the icon. Minimalist tech-noir aesthetic with fine floating dust particles catching the light. Shot with a 50mm f/2.8 lens for realistic perspective and zero distortion. Professional, sleek, and authoritative branding style. 8k resolution, ray-tracing, crisp vector-sharp edges, and premium feel. Color palette: Deep obsidian, OpenAI teal (#10a37f), and bright white highlights.",
+      "placement": "background",
+      "opacity": 0.5,
+      "asset": {
+        "source": "ChatGPT",
+        "original_url": "https://chatgpt.com/s/m_69878c724de08191a2930ea2d9eb7d2d",
+        "local_path": "C:\\Users\\manoj\\AI\\assets\\images\\logo\\CHATGPT.png",
+        "license": "editorial"
+      }
+    }
+  },
+  {
+    "sentence_id": 4,
+    "start": 9.92,
+    "end": 12.36,
+    "text": "the most basic AI tool which you can master right now.",
+    "motion": null,
+    "image": {
+      "use": true,
+      "type": "UI",
+      "image_reason": "UI",
+      "query": "The ChatGPT dark mode interface displayed on a sleek, thin-bezel laptop screen in a professional workspace. The screen shows an active chat window with organized blocks of text and a visible blinking cursor in the input field. The composition is a close-up, angled shot highlighting the clean typography and rounded UI elements. Ambient lighting consists of soft, cool moonlight from a window mixed with the screen’s own glow, creating a high-contrast tech environment. Shot on a 35mm lens with a shallow depth of field, keeping the prompt area in sharp focus while the laptop body blurs into the background. Modern, functional, and user-centric UI design aesthetic. 8k resolution, pixel-perfect rendering, and accurate color reproduction. Color palette: Dark slate grey, ChatGPT purple accents, and cool white text.",
+      "placement": "background",
+      "opacity": 0.6,
+      "asset": {
+        "source": "ChatGPT",
+        "original_url": "https://chatgpt.com/s/m_69878cb1c08881918aedcc6225940119",
+        "local_path": "C:\\Users\\manoj\\AI\\assets\\images\\UI\\UI.png",
+        "license": "editorial"
+      }
+    }
+  },
+  {
+    "sentence_id": 5,
+    "start": 12.36,
+    "end": 14.58,
+    "text": "Second Master",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 6,
+    "start": 14.58,
+    "end": 17.1,
+    "text": "Prompt Engineering. If you can master prompt",
+    "motion": {
+      "type": "highlight",
+      "prompt": "[INITIAL STATE] Text 'PROMPT ENGINEERING' invisible, positioned in upper third of frame on a semi-transparent dark bar. [ENTRANCE] Text slides in from the left (x=-200 to x=100) over 0.4s with ease-out, opacity 0 to 100%. [MAIN ANIMATION] A cursor-like vertical pipe symbol flashes at the end of the phrase at 2Hz frequency to simulate a terminal prompt. [ACTIVE STATE] 72pt Montserrat Bold, white text on rgba(0,0,0,0.5) background strip (height 200px). [EXIT/HOLD] Holds static for the duration to allow background b-roll to be visible. [STYLE NOTES] Partial height overlay designed to look like a high-tech news ticker.",
+      "position": "up",
+      "cover": {
+        "width": 1080,
+        "height": 1100
+      }
+    },
+    "image": null,
+    "file": "scene_06.html",
+    "render": {
+      "mode": "top-overlay",
+      "width": 1080,
+      "height": 1100,
+      "duration": 2.5200000000000014,
+      "theme": "dark",
+      "alignment": "top"
+    }
+  },
+  {
+    "sentence_id": 7,
+    "start": 17.1,
+    "end": 19.66,
+    "text": "engineering you can use the AI to work for you.",
+    "motion": {
+      "type": "icon",
+      "prompt": "[INITIAL STATE] Two simple icons (User and AI-Brain) at 0% opacity, left and right of center. [ENTRANCE] Icons fade in over 0.3s. A connection line between them is currently invisible. [MAIN ANIMATION] At 0.8s, a series of 5 small dots (particles) travel from the AI-Brain icon to the User icon along a curved path over 1.2s, representing 'work'. [ACTIVE STATE] Icons are minimal line art, 150px each, white stroke. Line path is a dashed 2px arc. [EXIT/HOLD] Holds until 19.3s then quick fade. [STYLE NOTES] Instructional diagram style, very clean and functional, lower third overlay.",
+      "position": "down",
+      "cover": {
+        "width": 1080,
+        "height": 1100
+      }
+    },
+    "image": null,
+    "file": "scene_07.html",
+    "render": {
+      "mode": "top-overlay",
+      "width": 1080,
+      "height": 1100,
+      "duration": 2.5599999999999987,
+      "theme": "dark",
+      "alignment": "top"
+    }
+  },
+  {
+    "sentence_id": 8,
+    "start": 19.66,
+    "end": 22.14,
+    "text": "Third Master",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 9,
+    "start": 22.14,
+    "end": 24.92,
+    "text": "Agentic AI. If you master Agentic AI",
+    "motion": {
+      "type": "icon",
+      "prompt": "[INITIAL STATE] Central 'Core' icon at center screen, 0% opacity, surrounded by 4 smaller 'Agent' icons (invisible). [ENTRANCE] Core icon scales up from 0% to 100% over 0.4s with bounce ease; smaller agents pop out from the core at 0.7s. [MAIN ANIMATION] All 4 agent icons orbit the center core slowly (360 degrees over 5s) while connected by thin web-like lines. [ACTIVE STATE] Core icon is 200px orange (#FF9500), agents are 80px white. Lines are 1px semi-transparent white. [EXIT/HOLD] Holds static through the sentence end. [STYLE NOTES] Complex but clean system diagram, sophisticated motion.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null,
+    "file": "scene_09.html",
+    "render": {
+      "mode": "fullscreen",
+      "width": 1080,
+      "height": 1920,
+      "duration": 2.780000000000001,
+      "theme": "dark",
+      "alignment": "top"
+    }
+  },
+  {
+    "sentence_id": 10,
+    "start": 24.92,
+    "end": 27.44,
+    "text": "then you can build your old Agentic AI modules and ease your work.",
+    "motion": {
+      "type": "chart",
+      "prompt": "[INITIAL STATE] A horizontal flow chart with three empty boxes labeled 'TASK', 'AGENT', 'RESULT' at 0% opacity. [ENTRANCE] Boxes fade in sequentially from left to right (0.2s stagger) with a slight zoom-in. [MAIN ANIMATION] Animated arrows draw from TASK to AGENT to RESULT over 1.5s using a stroke-dashoffset animation; arrows are bright green (#30D158). [ACTIVE STATE] 50pt Inter Medium labels inside boxes, 3px white stroke boxes, green glowing arrows. [EXIT/HOLD] Holds static for 0.5s before a collective fade out. [STYLE NOTES] Workflow visualization, minimal tech style, centered.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null,
+    "file": "scene_10.html",
+    "render": {
+      "mode": "fullscreen",
+      "width": 1080,
+      "height": 1920,
+      "duration": 2.5199999999999996,
+      "theme": "dark",
+      "alignment": "top"
+    }
+  },
+  {
+    "sentence_id": 11,
+    "start": 27.44,
+    "end": 29.64,
+    "text": "Thank you.",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 12,
+    "start": 29.64,
+    "end": 29.94,
+    "text": "you.",
+    "motion": null,
+    "image": null
+  }
+]

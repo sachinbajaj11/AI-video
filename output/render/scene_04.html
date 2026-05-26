@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Underline Motion Graphic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .motion-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        ellipse at top center, 
+        #1e3a5f 0%, 
+        #0f1923 40%, 
+        #000000 100%
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+      animation: particleDrift 25s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.12) 0%,
+        rgba(0, 0, 0, 0) 50%,
+        rgba(236, 72, 153, 0.1) 100%
+      );
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .glass-panel {
+      position: relative;
+      background: rgba(15, 20, 30, 0.4);
+      backdrop-filter: blur(40px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 40px;
+      padding: 100px 120px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 80px; /* Approx 60pt */
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.1;
+      margin: 0;
+      text-align: center;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .emphasized {
+      position: relative;
+      display: inline-block;
+      margin-left: 18px;
+    }
+
+    .underline {
+      position: absolute;
+      bottom: -22px; /* 15px below baseline adjustment */
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: #0070FF;
+      border-radius: 4px;
+      transform: scaleX(0);
+      transform-origin: left;
+      box-shadow: 0 0 0px rgba(0, 112, 255, 0);
+    }
+
+    .glow-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0070FF;
+      filter: blur(12px);
+      opacity: 0;
+    }
+  </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+  <div class="motion-container" id="container">
+    <div class="particles"></div>
+    <div class="gradient-overlay"></div>
+    
+    <div class="glass-panel" id="panel">
+      <h1 class="main-text">
+        Master <span class="emphasized">right now<div class="underline" id="line"><div class="glow-layer" id="lineGlow"></div></div></span>
+      </h1>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      // Reset states
+      gsap.set('#container', { opacity: 1 });
+      gsap.set('.main-text', { opacity: 0, y: 20 });
+
+      // Animation Sequence
+      tl.to('.main-text', {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power2.out"
+      })
+      
+      // Underline draws from left to right (0.5s)
+      .to('#line', {
+        scaleX: 1,
+        duration: 0.5,
+        ease: "expo.out"
+      }, "+=0.1")
+
+      // Glow pulse at 1.0s mark
+      .to('#line', {
+        boxShadow: "0 0 30px rgba(0, 112, 255, 1), 0 0 10px rgba(0, 112, 255, 0.8)",
+        duration: 0.4,
+        ease: "sine.inOut"
+      }, 1.0)
+      .to('#lineGlow', {
+        opacity: 0.8,
+        duration: 0.4,
+        ease: "sine.inOut"
+      }, 1.0)
+      
+      // Fade back glow
+      .to('#line', {
+        boxShadow: "0 0 0px rgba(0, 112, 255, 0)",
+        duration: 0.4,
+        ease: "sine.inOut"
+      }, 1.4)
+      .to('#lineGlow', {
+        opacity: 0,
+        duration: 0.4,
+        ease: "sine.inOut"
+      }, 1.4)
+
+      // Hold static for 0.8s then fade out
+      // Total duration ~2.44s calculation:
+      // Start (0) + Text (0.6) + Wait (0.1) + Line (0.5) = 1.2s
+      // Glow starts 1.0, ends 1.8.
+      // Hold until 2.1s, then fade 0.3s = 2.4s total
+      .to('#container', {
+        opacity: 0,
+        duration: 0.3,
+        ease: "power2.in"
+      }, 2.14);
+    });
+  </script>
+</body>
+</html>

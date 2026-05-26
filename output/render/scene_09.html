@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Motion Graphic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+    }
+
+    .motion-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        ellipse at top center, 
+        #1e3a5f 0%, 
+        #0f1923 40%, 
+        #000000 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+      animation: particleDrift 25s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 149, 0, 0.1) 0%,
+        rgba(139, 92, 246, 0.05) 50%,
+        rgba(59, 130, 246, 0.1) 100%
+      );
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .glass-panel {
+      position: relative;
+      width: 800px;
+      height: 900px;
+      background: rgba(15, 20, 30, 0.8);
+      backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 149, 0, 0.4),
+        rgba(255, 255, 255, 0.1),
+        rgba(59, 130, 246, 0.4)
+      );
+      border-radius: 49px;
+      z-index: -1;
+      opacity: 0.5;
+      filter: blur(20px);
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.02); }
+    }
+
+    /* System Visualization Styles */
+    .system-root {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .svg-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .connection-line {
+      stroke: rgba(255, 255, 255, 0.2);
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+    }
+
+    .core-icon-wrapper {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .core-glow {
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(255, 149, 0, 0.4) 0%, transparent 70%);
+      filter: blur(30px);
+      z-index: -1;
+    }
+
+    .main-icon {
+      width: 140px;
+      height: 140px;
+      stroke: #FF9500;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 20px rgba(255, 149, 0, 0.6));
+    }
+
+    .agent-wrapper {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .agent-icon {
+      width: 40px;
+      height: 40px;
+      stroke: #ffffff;
+      stroke-width: 2;
+    }
+
+    /* Positions for 4 agents */
+    .a1 { top: 50px; left: 50px; }
+    .a2 { top: 50px; right: 50px; }
+    .a3 { bottom: 50px; left: 50px; }
+    .a4 { bottom: 50px; right: 50px; }
+
+    .label-container {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .sub-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      color: #FF9500;
+      letter-spacing: 4px;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    #iconGradient {
+      --stop-primary: #FF9500;
+      --stop-secondary: #FF5E00;
+    }
+  </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+  <div class="motion-container">
+    <div class="particles"></div>
+    <div class="gradient-overlay"></div>
+    
+    <div class="glass-panel">
+      <div class="system-root">
+        
+        <svg class="svg-layer" viewBox="0 0 600 600">
+          <line class="connection-line l1" x1="300" y1="300" x2="90" y2="90" />
+          <line class="connection-line l2" x1="300" y1="300" x2="510" y2="90" />
+          <line class="connection-line l3" x1="300" y1="300" x2="90" y2="510" />
+          <line class="connection-line l4" x1="300" y1="300" x2="510" y2="510" />
+        </svg>
+
+        <div class="orbit-container">
+          <div class="agent-wrapper a1"><i data-feather="shield" class="agent-icon"></i></div>
+          <div class="agent-wrapper a2"><i data-feather="zap" class="agent-icon"></i></div>
+          <div class="agent-wrapper a3"><i data-feather="database" class="agent-icon"></i></div>
+          <div class="agent-wrapper a4"><i data-feather="layers" class="agent-icon"></i></div>
+        </div>
+
+        <div class="core-icon-wrapper">
+          <div class="core-glow"></div>
+          <i data-feather="cpu" class="main-icon"></i>
+        </div>
+
+      </div>
+
+      <div class="label-container">
+        <div class="headline">Neural Core</div>
+        <div class="sub-label">ACTIVE AGENT NETWORK</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+      
+      const tl = gsap.timeline();
+
+      // Set initial states
+      gsap.set('.glass-panel', { opacity: 0, scale: 0.9, y: 50 });
+      gsap.set('.core-icon-wrapper', { scale: 0, opacity: 0 });
+      gsap.set('.agent-wrapper', { scale: 0, opacity: 0 });
+      gsap.set('.connection-line', { strokeDashoffset: 1000, strokeDasharray: 1000 });
+      gsap.set('.headline, .sub-label', { y: 20, opacity: 0 });
+
+      // Entrance Sequence (within ~2.78s)
+      tl.to('.glass-panel', {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power4.out"
+      })
+      .to('.core-icon-wrapper', {
+        scale: 1,
+        opacity: 1,
+        duration: 0.5,
+        ease: "back.out(1.7)"
+      }, "-=0.4")
+      .to('.agent-wrapper', {
+        scale: 1,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "elastic.out(1, 0.7)"
+      }, "-=0.2")
+      .to('.connection-line', {
+        strokeDashoffset: 0,
+        duration: 0.8,
+        stagger: 0.05,
+        ease: "power2.inOut"
+      }, "-=0.8")
+      .to('.headline, .sub-label', {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power3.out"
+      }, "-=0.5");
+
+      // Main slow orbit animation
+      gsap.to('.orbit-container', {
+        rotation: 360,
+        duration: 20,
+        repeat: -1,
+        ease: "none"
+      });
+
+      // SVG lines rotation logic
+      gsap.to('.svg-layer', {
+        rotation: 360,
+        duration: 20,
+        repeat: -1,
+        ease: "none"
+      });
+
+      // Counter-rotate icons to keep them upright
+      gsap.to('.agent-icon', {
+        rotation: -360,
+        duration: 20,
+        repeat: -1,
+        ease: "none"
+      });
+
+      // Subtle pulse on the core
+      gsap.to('.main-icon', {
+        scale: 1.1,
+        duration: 1.5,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut"
+      });
+
+      // Glitch/Flicker effect on lines
+      gsap.to('.connection-line', {
+        opacity: 0.4,
+        duration: 0.2,
+        repeat: -1,
+        yoyo: true,
+        stagger: {
+          each: 0.1,
+          repeat: -1
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>

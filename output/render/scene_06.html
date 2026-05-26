@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1100px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+    }
+
+    .motion-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        ellipse at top center, 
+        #1e3a5f 0%, 
+        #0f1923 40%, 
+        #000000 100%
+      );
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+      animation: particleDrift 25s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-40px, -40px); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.08) 0%,
+        rgba(139, 92, 246, 0.06) 50%,
+        rgba(236, 72, 153, 0.08) 100%
+      );
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* NEWS TICKER STRIP */
+    .glass-strip {
+      position: absolute;
+      top: 280px; /* Upper third */
+      left: 0;
+      width: 100%;
+      height: 200px;
+      
+      background: rgba(15, 20, 30, 0.6);
+      backdrop-filter: blur(40px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      
+      display: flex;
+      align-items: center;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .strip-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #60a5fa, #a78bfa);
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.8);
+    }
+
+    .content-wrapper {
+      padding-left: 100px;
+      display: flex;
+      align-items: center;
+      transform: translateX(-200px);
+      opacity: 0;
+    }
+
+    .headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 96px; /* Approx 72pt */
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin: 0;
+      display: inline-block;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .cursor {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 96px;
+      font-weight: 400;
+      color: #60a5fa;
+      margin-left: 10px;
+      filter: drop-shadow(0 0 15px rgba(96, 165, 250, 0.8));
+    }
+
+    /* Scanline effect for high-tech look */
+    .scanline {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      top: 0;
+      z-index: 10;
+      pointer-events: none;
+      animation: scan 4s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { top: 0%; }
+      100% { top: 100%; }
+    }
+  </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+  <div class="motion-container">
+    <div class="particles"></div>
+    <div class="gradient-overlay"></div>
+    
+    <div class="glass-strip">
+      <div class="strip-accent"></div>
+      <div class="scanline"></div>
+      <div class="content-wrapper">
+        <h1 class="headline">PROMPT ENGINEERING</h1>
+        <span class="cursor">|</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const tl = gsap.timeline();
+
+      // Entrance sequence
+      tl.to('.glass-strip', {
+        opacity: 1,
+        duration: 0.3,
+        ease: 'power2.inOut'
+      })
+      .to('.content-wrapper', {
+        x: 0,
+        opacity: 1,
+        duration: 0.4,
+        ease: 'power3.out'
+      }, '-=0.1');
+
+      // Cursor blinking (2Hz = 0.5s period)
+      gsap.to('.cursor', {
+        opacity: 0,
+        duration: 0.1,
+        repeat: -1,
+        yoyo: true,
+        repeatDelay: 0.4,
+        ease: 'steps(1)'
+      });
+
+      // Subtle pulse on the text glow
+      gsap.to('.headline', {
+        textShadow: '0 0 50px rgba(96, 165, 250, 0.5)',
+        duration: 1.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      // Subtle horizontal jitter for the "high-tech" feel
+      gsap.to('.content-wrapper', {
+        x: '+=2',
+        duration: 0.05,
+        repeat: -1,
+        yoyo: true,
+        ease: 'rough({ strength: 1, points: 10, template: "none", taper: "none", randomize: true, clamp: false })',
+        delay: 1
+      });
+    });
+  </script>
+</body>
+</html>

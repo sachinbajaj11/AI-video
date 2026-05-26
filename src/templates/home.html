@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Animation Lines</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    textarea, input {
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .row {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Uploaded Video</h2>
+<video width="700" controls>
+  <source src="{{ video_url }}" type="video/mp4">
+</video>
+
+<hr>
+
+<h2>Edit Animation Lines</h2>
+
+<form method="post" action="/save-edits">
+
+  {% for line in lines %}
+  <div class="row">
+    <label>Text</label>
+    <textarea name="text" rows="2">{{ line.text }}</textarea>
+
+    <label>Start (seconds)</label>
+    <input type="number" step="0.01" name="start" value="{{ line.start }}">
+
+    <label>End (seconds)</label>
+    <input type="number" step="0.01" name="end" value="{{ line.end }}">
+  </div>
+  {% endfor %}
+
+  <button type="submit">Proceed / Save Changes</button>
+</form>
+
+<br>
+<a href="/">Upload another video</a>
+
+</body>
+</html>

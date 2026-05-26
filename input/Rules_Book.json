@@ -1,0 +1,235 @@
+{
+  "domain": "technology_and_information",
+  "editing_style": "premium_motion_graphic_dominant",
+  "version": "1.0_complete",
+  "core_philosophy": {
+    "primary_rule": "Every visual decision must reduce cognitive effort while increasing clarity or retention.",
+    "forbidden_behavior": "Visual decoration without informational or retention value.",
+    "editor_mindset": "Think like a systems designer, not a visual artist."
+  },
+
+  "information_hierarchy": {
+    "max_primary_idea_per_scene": 1,
+    "max_supporting_ideas_per_scene": 2,
+    "scene_duration_seconds": "3-7",
+    "rule": "If multiple ideas compete, the scene must be split."
+  },
+
+  "motion_graphics": {
+    "allowed_purposes": [
+      "define",
+      "structure",
+      "emphasize",
+      "orient",
+      "retain_attention"
+    ],
+    "when_to_use": {
+      "new_terms": true,
+      "abstract_systems": true,
+      "process_explanations": true,
+      "comparisons": true,
+      "retention_drop_points": {
+        "long_form": "every 5-8 seconds",
+        "short_form": "every 1-2 seconds"
+      }
+    },
+    "placement_rules": {
+      "lower_third": "definitions and labels",
+      "side_callouts": "UI, code, diagrams",
+      "center_screen": {
+        "use_case": "core concept only",
+        "limit": "1-2 per minute"
+      }
+    },
+    "animation_constraints": {
+      "duration_seconds": "0.2-0.5",
+      "easing": "ease-out only",
+      "direction_semantics": {
+        "left_to_right": "progression",
+        "top_to_bottom": "hierarchy",
+        "scale_up": "importance"
+      },
+      "simultaneous_motion_limit": 1
+    },
+    "hard_prohibitions": [
+      "bounce easing",
+      "random motion",
+      "looping decorative animation",
+      "multiple focal animations"
+    ]
+  },
+
+  "typography_system": {
+    "font_classes": {
+      "headline": {
+        "max_words": 6,
+        "animation": "fade or minimal slide"
+      },
+      "body": {
+        "max_lines": 2,
+        "animation": "fade only"
+      },
+      "labels": {
+        "max_characters": 20,
+        "animation": "micro slide"
+      }
+    },
+    "hierarchy_rules": {
+      "one_font_family_max": 2,
+      "weight_variation": "preferred over size jumps",
+      "line_length_limit_characters": 42
+    },
+    "kinetic_text_rules": {
+      "allowed": "key phrases only",
+      "forbidden": "full sentence kinetic animation"
+    }
+  },
+
+  "color_semantics": {
+    "primary_color": "brand identity",
+    "accent_color": {
+      "usage": "highlights only",
+      "frequency_limit": "once per 5-7 seconds"
+    },
+    "semantic_mapping": {
+      "green": "success or completion",
+      "red": "error or warning",
+      "blue": "information or neutral system state",
+      "yellow": "attention or caution"
+    },
+    "background_logic": {
+      "dark": "complex or technical explanation",
+      "light": "summary or clarity moments"
+    }
+  },
+
+  "z_depth_and_layering": {
+    "layers": {
+      "background": "static or low-motion",
+      "midground": "context visuals",
+      "foreground": "active information"
+    },
+    "depth_rules": {
+      "foreground_opacity_min": 90,
+      "background_opacity_max": 60,
+      "z_axis_motion_limit": "subtle only"
+    },
+    "focus_control": "only one layer may animate prominently at a time"
+  },
+
+  "visual_inserts": {
+    "types": [
+      "dashboards",
+      "charts",
+      "architecture_diagrams",
+      "ui_walkthroughs"
+    ],
+    "motion_requirements": {
+      "minimum_screen_time_seconds": 2,
+      "mandatory_motion": [
+        "3-5 percent zoom",
+        "pan or reveal"
+      ]
+    },
+    "overlay_rules": {
+      "masking_required": true,
+      "highlight_scope": "single element only"
+    }
+  },
+
+  "data_and_chart_animation": {
+    "number_animation": {
+      "allowed": "count-up for key metrics",
+      "forbidden": "rapid ticking or bouncing"
+    },
+    "chart_build_order": [
+      "axes",
+      "baseline",
+      "primary data",
+      "secondary data",
+      "highlight"
+    ],
+    "timing_constraints": {
+      "per_stage_seconds": "0.3-0.6"
+    },
+    "data_focus_rule": "Context fades, insight remains dominant"
+  },
+
+  "background_and_scene_transitions": {
+    "purpose": "chapter separation",
+    "change_triggers": [
+      "topic shift",
+      "problem_to_solution",
+      "energy reset"
+    ],
+    "transition_rules": {
+      "default": "hard cut",
+      "motion_transition_usage": "section entry only",
+      "duration_seconds": "0.15-0.3"
+    },
+    "forbidden": [
+      "mid-sentence changes",
+      "glitch effects",
+      "cinematic wipes"
+    ]
+  },
+
+  "audio_motion_sync": {
+    "voice_priority": true,
+    "rules": {
+      "animate_on_emphasis": true,
+      "respect_pauses": true,
+      "motion_silence": "allow stillness after key points"
+    },
+    "music_sync": {
+      "beat_alignment": "section transitions only",
+      "micro_sfx": "sparingly for confirmation moments"
+    }
+  },
+
+  "cognitive_load_limits": {
+    "max_elements_visible": 3,
+    "max_animated_elements": 1,
+    "text_plus_visual_rule": "If text is complex, visuals must simplify",
+    "overload_indicator": "viewer cannot summarize in 5 seconds"
+  },
+
+  "retention_timing": {
+    "long_form": {
+      "micro_motion_seconds": "3-5",
+      "major_change_seconds": "20-30",
+      "pattern_break_seconds": "45-60"
+    },
+    "short_form": {
+      "visual_change_seconds": "0.5-1.5",
+      "static_limit_seconds": 1.5
+    }
+  },
+
+  "brand_motion_tokens": {
+    "animation_speed": "consistent",
+    "scale_range": "95-105 percent",
+    "easing_standard": "ease-out",
+    "transition_reuse": "mandatory",
+    "custom_exceptions": "brand-approved only"
+  },
+
+  "editor_validation_check": {
+    "questions": [
+      "Is the idea instantly clear?",
+      "Is only one thing asking for attention?",
+      "Does motion serve meaning?",
+      "Can this scene be simpler?"
+    ],
+    "fail_action": "remove or simplify"
+  },
+
+  "elite_editor_rule": {
+    "workflow": [
+      "understand the concept deeply",
+      "design visual hierarchy",
+      "apply motion with restraint"
+    ],
+    "final_test": "If motion is removed, meaning must still survive"
+  }
+}

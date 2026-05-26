@@ -1,0 +1,802 @@
+[
+  {
+    "word": "On",
+    "sentence_id": 1,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "average",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "there",
+    "sentence_id": 1,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "is",
+    "sentence_id": 1,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "50",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "%",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "growth",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "in",
+    "sentence_id": 1,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "data",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "science",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "and",
+    "sentence_id": 1,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "machine",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "learning",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "language.",
+    "sentence_id": 1,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "So",
+    "sentence_id": 2,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "how",
+    "sentence_id": 2,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 200
+  },
+  {
+    "word": "can",
+    "sentence_id": 2,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "you",
+    "sentence_id": 2,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "benefit",
+    "sentence_id": 2,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 200
+  },
+  {
+    "word": "from",
+    "sentence_id": 2,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "it?",
+    "sentence_id": 2,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "First",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Master",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Challenge",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "GPT",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "is",
+    "sentence_id": 3,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "the",
+    "sentence_id": 3,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "most",
+    "sentence_id": 3,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "basic",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "AI",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "tool",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "which",
+    "sentence_id": 3,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "you",
+    "sentence_id": 3,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "can",
+    "sentence_id": 3,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "master",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "right",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "now.",
+    "sentence_id": 3,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Second",
+    "sentence_id": 4,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Master",
+    "sentence_id": 4,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Prompt",
+    "sentence_id": 4,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Engineering.",
+    "sentence_id": 4,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "If",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "you",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "can",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "master",
+    "sentence_id": 5,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 500
+  },
+  {
+    "word": "prompt",
+    "sentence_id": 5,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 500
+  },
+  {
+    "word": "engineering",
+    "sentence_id": 5,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 500
+  },
+  {
+    "word": "you",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "can",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "use",
+    "sentence_id": 5,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 500
+  },
+  {
+    "word": "the",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "AI",
+    "sentence_id": 5,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 500
+  },
+  {
+    "word": "to",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "work",
+    "sentence_id": 5,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 500
+  },
+  {
+    "word": "for",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "you.",
+    "sentence_id": 5,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Third",
+    "sentence_id": 6,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Master",
+    "sentence_id": 6,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Agentic",
+    "sentence_id": 6,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "AI.",
+    "sentence_id": 6,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "If",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "you",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "master",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Agentic",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "AI",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "then",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "you",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "can",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "build",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "your",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "old",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Agentic",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "AI",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "modules",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "and",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "ease",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "your",
+    "sentence_id": 7,
+    "important": false,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "work.",
+    "sentence_id": 7,
+    "important": true,
+    "color": "white",
+    "background": "none",
+    "big": false,
+    "layer": "front",
+    "group_id": -1
+  },
+  {
+    "word": "Thank",
+    "sentence_id": 8,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 800
+  },
+  {
+    "word": "you.",
+    "sentence_id": 8,
+    "important": true,
+    "color": "yellow",
+    "background": "black",
+    "big": true,
+    "layer": "back",
+    "group_id": 800
+  }
+]

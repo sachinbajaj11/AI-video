@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcript Line Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #00e5ff;
+    --accent2: #ff3d6e;
+    --accent3: #7c3aed;
+    --text: #e8e8f0;
+    --text-muted: #666680;
+    --word-bg: #1e1e2e;
+    --word-hover: #2a2a3e;
+    --word-selected: rgba(0, 229, 255, 0.15);
+    --word-selected-border: #00e5ff;
+    --line-bg: #16161f;
+    --success: #00c97d;
+    --warning: #ffb800;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    gap: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    grid-column: 1 / -1;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border);
+  }
+
+  /* ── MAIN EDITOR ── */
+  .editor-panel {
+    padding: 28px 32px;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .panel-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .instruction-bar {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .instruction-bar strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── TRANSCRIPT WORDS ── */
+  .transcript-area {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    line-height: 2.2;
+    flex: 1;
+    user-select: none;
+  }
+
+  .word {
+    display: inline;
+    font-size: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+    border: 1px solid transparent;
+    margin: 2px 1px;
+    white-space: nowrap;
+  }
+
+  .word:hover {
+    background: var(--word-hover);
+  }
+
+  .word.selected {
+    background: var(--word-selected);
+    border-color: var(--word-selected-border);
+    color: var(--accent);
+  }
+
+  .word.in-line {
+    background: rgba(124, 58, 237, 0.12);
+    border-color: rgba(124, 58, 237, 0.3);
+    color: #b39dfc;
+  }
+
+  .word.line-break-after {
+    margin-right: 8px;
+    padding-right: 8px;
+    position: relative;
+  }
+
+  .word.line-break-after::after {
+    content: '|';
+    position: absolute;
+    right: -6px;
+    color: var(--accent2);
+    font-weight: 700;
+  }
+
+  /* Selection action bar */
+  .action-bar {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    z-index: 100;
+    transition: opacity 0.2s, transform 0.2s;
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+    pointer-events: none;
+  }
+
+  .action-bar.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+  }
+
+  .selection-info {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .selection-info strong {
+    color: var(--accent);
+  }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover {
+    background: #33eaff;
+    transform: scale(1.04);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+  }
+
+  .btn-danger:hover {
+    background: rgba(255, 61, 110, 0.1);
+  }
+
+  /* ── LINES PANEL ── */
+  .lines-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .lines-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lines-header h2 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .lines-count {
+    background: var(--accent3);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+
+  .lines-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lines-list::-webkit-scrollbar { width: 4px; }
+  .lines-list::-webkit-scrollbar-track { background: transparent; }
+  .lines-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .line-card {
+    background: var(--line-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    position: relative;
+    animation: slideIn 0.2s ease;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .line-card:hover {
+    border-color: var(--accent3);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .line-number {
+    position: absolute;
+    top: -8px;
+    left: 10px;
+    background: var(--accent3);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 100px;
+  }
+
+  .line-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    word-break: break-word;
+  }
+
+  .line-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .line-timing {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .timing-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  .duration-badge {
+    color: var(--success);
+    font-size: 10px;
+  }
+
+  .delete-line {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: all 0.1s;
+  }
+
+  .delete-line:hover {
+    color: var(--accent2);
+    background: rgba(255, 61, 110, 0.1);
+  }
+
+  /* ── FOOTER ACTIONS ── */
+  .lines-footer {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-full {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+
+  .btn-save {
+    background: linear-gradient(135deg, var(--accent), #0095aa);
+    color: #000;
+    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+  }
+
+  .btn-save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(0, 229, 255, 0.45);
+  }
+
+  .btn-save:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-clear {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-clear:hover {
+    color: var(--accent2);
+    border-color: var(--accent2);
+    background: rgba(255, 61, 110, 0.05);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    z-index: 1000;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateX(30px);
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .toast.success { border-color: var(--success); }
+  .toast.success .toast-icon { color: var(--success); }
+  .toast.error { border-color: var(--accent2); }
+
+  .toast-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-muted);
+    padding: 32px;
+    text-align: center;
+  }
+
+  .empty-icon {
+    font-size: 40px;
+    opacity: 0.4;
+  }
+
+  .empty-state p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Loading */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 999;
+    transition: opacity 0.4s;
+  }
+
+  .loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .loading-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* scrollbar */
+  .editor-panel::-webkit-scrollbar { width: 4px; }
+  .editor-panel::-webkit-scrollbar-track { background: transparent; }
+  .editor-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .demo-badge {
+    background: rgba(255, 184, 0, 0.15);
+    border: 1px solid rgba(255, 184, 0, 0.3);
+    color: var(--warning);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Loading transcript...</div>
+</div>
+
+<div class="app">
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">✂</div>
+      <h1>Transcript <span>Line Editor</span></h1>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-value" id="totalWords">—</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-value" id="totalDuration">—</div>
+        <div class="stat-label">Duration</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-value" id="linesCount">0</div>
+        <div class="stat-label">Lines Set</div>
+      </div>
+      <div id="demoBadge" class="demo-badge" style="display:none">Demo Data</div>
+    </div>
+  </header>
+
+  <!-- EDITOR PANEL -->
+  <div class="editor-panel">
+    <div class="panel-title">Full Transcript</div>
+    <div class="instruction-bar">
+      <strong>Click</strong> to start selection · <strong>Click another word</strong> to extend · <strong>Add as Line</strong> to create a segment · Words in <span style="color:#b39dfc">purple</span> already belong to a line.
+    </div>
+    <div class="transcript-area" id="transcriptArea">
+      <!-- words injected by JS -->
+    </div>
+  </div>
+
+  <!-- LINES PANEL -->
+  <div class="lines-panel">
+    <div class="lines-header">
+      <h2>Animation Lines</h2>
+      <span class="lines-count" id="linesBadge">0</span>
+    </div>
+    <div class="lines-list" id="linesList">
+    </div>
+    <div class="lines-footer">
+      <button class="btn-full btn-save" id="saveBtn" disabled onclick="saveLines()">
+        ✦ Set Lines &amp; Export
+      </button>
+      <button class="btn-full btn-clear" onclick="clearAllLines()">Clear All Lines</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING ACTION BAR -->
+<div class="action-bar" id="actionBar">
+  <div class="selection-info" id="selectionInfo">Select words</div>
+  <button class="btn btn-primary" onclick="addSelectionAsLine()">+ Add as Line</button>
+  <button class="btn btn-secondary" onclick="clearSelection()">Clear</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-content">
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span id="toastMsg">Saved!</span>
+  </div>
+</div>
+
+<script>
+let words = [];
+let lines = [];
+let selectionStart = null;
+let selectionEnd = null;
+
+// Load words from API
+async function loadWords() {
+  try {
+    const res = await fetch('/api/words');
+    const data = await res.json();
+    words = data.words;
+
+    if (data.source === 'demo') {
+      document.getElementById('demoBadge').style.display = 'block';
+    }
+
+    document.getElementById('totalWords').textContent = words.length;
+    const dur = words[words.length - 1]?.end || 0;
+    document.getElementById('totalDuration').textContent = dur.toFixed(1) + 's';
+
+    renderTranscript();
+
+    // Load existing lines if any
+    const lr = await fetch('/api/load_lines');
+    const ld = await lr.json();
+    if (ld.lines.length > 0) {
+      lines = ld.lines;
+      renderLines();
+    }
+
+    document.getElementById('loadingOverlay').classList.add('hidden');
+  } catch (e) {
+    document.getElementById('loadingOverlay').classList.add('hidden');
+    showToast('error', '✗ Failed to load transcript');
+  }
+}
+
+function renderTranscript() {
+  const area = document.getElementById('transcriptArea');
+  area.innerHTML = '';
+
+  // Build set of word indices already in a line
+  const inLineIndices = new Set();
+  lines.forEach(line => {
+    for (let i = line.startWordIdx; i <= line.endWordIdx; i++) {
+      inLineIndices.add(i);
+    }
+  });
+
+  words.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.textContent = w.word;
+    span.dataset.idx = i;
+
+    if (inLineIndices.has(i)) span.classList.add('in-line');
+
+    span.addEventListener('click', () => onWordClick(i));
+    area.appendChild(span);
+    area.appendChild(document.createTextNode(' '));
+  });
+
+  updateSelectionHighlight();
+}
+
+function onWordClick(idx) {
+  if (selectionStart === null) {
+    selectionStart = idx;
+    selectionEnd = idx;
+  } else if (idx === selectionStart && idx === selectionEnd) {
+    // clicking same word deselects
+    clearSelection();
+    return;
+  } else {
+    // extend selection
+    if (idx < selectionStart) {
+      selectionStart = idx;
+    } else {
+      selectionEnd = idx;
+    }
+  }
+  updateSelectionHighlight();
+  updateActionBar();
+}
+
+function updateSelectionHighlight() {
+  const wordEls = document.querySelectorAll('.word');
+  wordEls.forEach(el => {
+    el.classList.remove('selected');
+    const i = parseInt(el.dataset.idx);
+    if (selectionStart !== null && i >= selectionStart && i <= selectionEnd) {
+      el.classList.add('selected');
+    }
+  });
+}
+
+function updateActionBar() {
+  const bar = document.getElementById('actionBar');
+  const info = document.getElementById('selectionInfo');
+
+  if (selectionStart === null) {
+    bar.classList.remove('visible');
+    return;
+  }
+
+  const startWord = words[selectionStart];
+  const endWord = words[selectionEnd];
+  const count = selectionEnd - selectionStart + 1;
+  const dur = (endWord.end - startWord.start).toFixed(2);
+  const selectedText = words.slice(selectionStart, selectionEnd + 1).map(w => w.word).join(' ');
+
+  info.innerHTML = `<strong>${count}</strong> words · <strong>${startWord.start.toFixed(2)}s</strong> → <strong>${endWord.end.toFixed(2)}s</strong> · <strong>${dur}s</strong>`;
+  bar.classList.add('visible');
+}
+
+function clearSelection() {
+  selectionStart = null;
+  selectionEnd = null;
+  updateSelectionHighlight();
+  document.getElementById('actionBar').classList.remove('visible');
+}
+
+function addSelectionAsLine() {
+  if (selectionStart === null) return;
+
+  const startWord = words[selectionStart];
+  const endWord = words[selectionEnd];
+  const text = words.slice(selectionStart, selectionEnd + 1).map(w => w.word).join(' ');
+
+  const line = {
+    text,
+    start: parseFloat(startWord.start.toFixed(3)),
+    end: parseFloat(endWord.end.toFixed(3)),
+    duration: parseFloat((endWord.end - startWord.start).toFixed(3)),
+    startWordIdx: selectionStart,
+    endWordIdx: selectionEnd,
+    edit: true
+  };
+
+  lines.push(line);
+  clearSelection();
+  renderLines();
+  renderTranscript(); // re-render to mark words as in-line
+
+  showToast('success', `✓ Line ${lines.length} added`);
+}
+
+function renderLines() {
+  const list = document.getElementById('linesList');
+  const count = document.getElementById('linesCount');
+  const badge = document.getElementById('linesBadge');
+  const saveBtn = document.getElementById('saveBtn');
+
+  count.textContent = lines.length;
+  badge.textContent = lines.length;
+  saveBtn.disabled = lines.length === 0;
+
+  list.innerHTML = '';
+
+  if (lines.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">↖</div>
+        <p>Select words on the left, then click <strong>"Add as Line"</strong> to create segments.</p>
+      </div>`;
+    return;
+  }
+
+  lines.forEach((line, i) => {
+    const card = document.createElement('div');
+    card.className = 'line-card';
+    card.innerHTML = `
+      <div class="line-number">#${i + 1}</div>
+      <div class="line-text">${escHtml(line.text)}</div>
+      <div class="line-meta">
+        <div class="line-timing">
+          <span class="timing-badge">${line.start.toFixed(2)}s</span>
+          <span>→</span>
+          <span class="timing-badge">${line.end.toFixed(2)}s</span>
+          <span class="duration-badge">${line.duration.toFixed(2)}s</span>
+        </div>
+        <button class="delete-line" onclick="deleteLine(${i})" title="Delete line">✕</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function deleteLine(idx) {
+  lines.splice(idx, 1);
+  renderLines();
+  renderTranscript();
+}
+
+function clearAllLines() {
+  if (lines.length === 0) return;
+  if (!confirm('Clear all lines?')) return;
+  lines = [];
+  renderLines();
+  renderTranscript();
+}
+
+async function saveLines() {
+  if (lines.length === 0) return;
+
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = 'Saving...';
+  btn.disabled = true;
+
+  // Sort lines by start time
+  const sorted = [...lines].sort((a, b) => a.start - b.start);
+
+  // Build a set of word indices already covered by selected lines
+  const coveredIndices = new Set();
+  sorted.forEach(line => {
+    words.forEach((w, i) => {
+      if (w.start >= line.start - 0.05 && w.end <= line.end + 0.05) {
+        coveredIndices.add(i);
+      }
+    });
+  });
+
+  // Helper: get uncovered words between two timestamps
+  function getUncoveredWords(fromTime, toTime) {
+    return words.filter((w, i) =>
+      !coveredIndices.has(i) &&
+      w.start >= fromTime - 0.05 &&
+      w.end <= toTime + 0.05
+    );
+  }
+
+  // Helper: push skipped or gap entry
+  function pushBetween(fromTime, toTime, exportArr) {
+    const uncovered = getUncoveredWords(fromTime, toTime);
+    if (uncovered.length > 0) {
+      exportArr.push({
+        type: "skipped",
+        index: exportArr.length,
+        text: uncovered.map(w => w.word).join(' '),
+        start: parseFloat(uncovered[0].start.toFixed(3)),
+        end: parseFloat(uncovered[uncovered.length - 1].end.toFixed(3)),
+        duration: parseFloat((uncovered[uncovered.length - 1].end - uncovered[0].start).toFixed(3)),
+        edit: false
+      });
+    } else if (toTime - fromTime > 0.05) {
+      exportArr.push({
+        type: "gap",
+        index: exportArr.length,
+        text: "",
+        start: parseFloat(fromTime.toFixed(3)),
+        end: parseFloat(toTime.toFixed(3)),
+        duration: parseFloat((toTime - fromTime).toFixed(3)),
+        edit: false
+      });
+    }
+  }
+
+  const exportLines = [];
+
+  // 1. Handle words BEFORE the first selected line
+  if (sorted.length > 0) {
+    pushBetween(0, sorted[0].start, exportLines);
+  }
+
+  // 2. Walk through each selected line + fill gaps after each
+  sorted.forEach((line, i) => {
+    exportLines.push({
+      type: "line",
+      index: exportLines.length,
+      text: line.text,
+      start: line.start,
+      end: line.end,
+      duration: parseFloat((line.end - line.start).toFixed(3)),
+      edit: line.edit
+    });
+
+    const nextStart = i < sorted.length - 1 ? sorted[i + 1].start : words[words.length - 1].end;
+    pushBetween(line.end, nextStart, exportLines);
+  });
+
+  // 3. Handle words AFTER the last selected line
+  const lastLine = sorted[sorted.length - 1];
+  const lastWordEnd = words[words.length - 1].end;
+  if (lastWordEnd - lastLine.end > 0.05) {
+    pushBetween(lastLine.end, lastWordEnd, exportLines);
+  }
+
+  // Re-index
+  exportLines.forEach((e, i) => e.index = i);
+
+  try {
+    const res = await fetch('/api/save_lines', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lines: exportLines })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('success', `✓ ${data.count} entries saved — redirecting...`);
+      setTimeout(() => { window.location.href = '/viewer'; }, 1000);
+    }
+  } catch (e) {
+    showToast('error', '✗ Save failed');
+    btn.textContent = '✦ Set Lines & Export';
+    btn.disabled = false;
+  }
+}
+
+function showToast(type, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.className = `toast ${type}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Start
+renderLines();
+loadWords();
+</script>
+</body>
+</html>

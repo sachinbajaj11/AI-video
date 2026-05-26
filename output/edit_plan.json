@@ -1,0 +1,170 @@
+[
+  {
+    "sentence_id": 0,
+    "start": 0.0,
+    "end": 2.66,
+    "text": "On average there is 50 % growth in",
+    "motion": {
+      "type": "counter",
+      "prompt": "[INITIAL STATE] Counter starts at 0%, opacity 0%, scale 85%, positioned at exact center (x=540, y=960). [ENTRANCE] Fades in to 100% opacity over 0.3s while scaling to 100% using an elastic ease-out for a 'pop' effect. [MAIN ANIMATION] Number animates from 0% to 50% over 1.4s using a smooth cubic ease-in-out; digits roll vertically like a slot machine with motion blur. [ACTIVE STATE] Displays as ultra-bold white '50%' in 150pt Montserrat, featuring a subtle 4px cyan outer glow (#00D4FF). [EXIT/HOLD] Holds static for the remaining 0.96s to emphasize the metric. [STYLE NOTES] Clean modern aesthetic, no background, high contrast against dark canvas.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 1,
+    "start": 2.66,
+    "end": 4.98,
+    "text": "data science and machine learning language. So",
+    "motion": {
+      "type": "highlight",
+      "prompt": "[INITIAL STATE] Two text blocks 'DATA SCIENCE' and 'MACHINE LEARNING' positioned stacked vertically at center, 0% opacity. [ENTRANCE] First block fades in at 0.1s with a 30px upward slide; second block follows at 0.4s with identical easing (ease-out). [MAIN ANIMATION] At 1.2s, a vibrant teal (#30D158) selection box expands from the center of each phrase to highlight them, lasting 0.6s. [ACTIVE STATE] Text displayed in 90pt Inter Semi-Bold, white, with teal background highlights (20px padding, rounded corners). [EXIT/HOLD] Holds static until 4.6s, then both blocks fade out together over 0.3s. [STYLE NOTES] Professional editorial style, clean lines, no shadows.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 2,
+    "start": 4.98,
+    "end": 7.14,
+    "text": "how can you benefit from it? First",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 3,
+    "start": 7.14,
+    "end": 9.92,
+    "text": "Master Challenge GPT is",
+    "motion": {
+      "type": "icon",
+      "prompt": "[INITIAL STATE] Minimalist ChatGPT-style spark icon at 0% opacity, centered at y=800. [ENTRANCE] Icon draws in using stroke-dashoffset over 0.5s, while scaling from 50% to 100% with ease-out. [MAIN ANIMATION] A subtle 'breathing' pulse effect is applied to the icon's scale (100% to 105% back to 100%) every 1.0s to simulate intelligence. [ACTIVE STATE] Icon is 300px wide, 4px stroke width, colored in bright white with a soft teal (#00D4FF) halo. Below the icon, 'CHALLENGE GPT' appears in 80pt Helvetica Bold. [EXIT/HOLD] Holds static for the final 1.2s. [STYLE NOTES] Tech-forward, clean vector style, focused on symmetry.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 4,
+    "start": 9.92,
+    "end": 12.36,
+    "text": "the most basic AI tool which you can master right now.",
+    "motion": {
+      "type": "underline",
+      "prompt": "[INITIAL STATE] Full sentence text visible at center, underline stroke at 0% width beneath 'master right now'. [ENTRANCE] Underline draws from left to right over 0.5s using a swift ease-out curve. [MAIN ANIMATION] The underline (6px thickness) glows with a pulse of electric blue (#0070FF) at 1.0s, intensifying for 0.4s then fading back. [ACTIVE STATE] White text 60pt Medium weight; accent line is solid blue, positioned 15px below the baseline. [EXIT/HOLD] Entire composition holds static for 0.8s before a quick 0.3s fade out. [STYLE NOTES] High-end educational video essay aesthetic, focus on keywords.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 5,
+    "start": 12.36,
+    "end": 14.58,
+    "text": "Second Master",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 6,
+    "start": 14.58,
+    "end": 17.1,
+    "text": "Prompt Engineering. If you can master prompt",
+    "motion": {
+      "type": "highlight",
+      "prompt": "[INITIAL STATE] Text 'PROMPT ENGINEERING' invisible, positioned in upper third of frame on a semi-transparent dark bar. [ENTRANCE] Text slides in from the left (x=-200 to x=100) over 0.4s with ease-out, opacity 0 to 100%. [MAIN ANIMATION] A cursor-like vertical pipe symbol flashes at the end of the phrase at 2Hz frequency to simulate a terminal prompt. [ACTIVE STATE] 72pt Montserrat Bold, white text on rgba(0,0,0,0.5) background strip (height 200px). [EXIT/HOLD] Holds static for the duration to allow background b-roll to be visible. [STYLE NOTES] Partial height overlay designed to look like a high-tech news ticker.",
+      "position": "up",
+      "cover": {
+        "width": 1080,
+        "height": 1100
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 7,
+    "start": 17.1,
+    "end": 19.66,
+    "text": "engineering you can use the AI to work for you.",
+    "motion": {
+      "type": "icon",
+      "prompt": "[INITIAL STATE] Two simple icons (User and AI-Brain) at 0% opacity, left and right of center. [ENTRANCE] Icons fade in over 0.3s. A connection line between them is currently invisible. [MAIN ANIMATION] At 0.8s, a series of 5 small dots (particles) travel from the AI-Brain icon to the User icon along a curved path over 1.2s, representing 'work'. [ACTIVE STATE] Icons are minimal line art, 150px each, white stroke. Line path is a dashed 2px arc. [EXIT/HOLD] Holds until 19.3s then quick fade. [STYLE NOTES] Instructional diagram style, very clean and functional, lower third overlay.",
+      "position": "down",
+      "cover": {
+        "width": 1080,
+        "height": 1100
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 8,
+    "start": 19.66,
+    "end": 22.14,
+    "text": "Third Master",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 9,
+    "start": 22.14,
+    "end": 24.92,
+    "text": "Agentic AI. If you master Agentic AI",
+    "motion": {
+      "type": "icon",
+      "prompt": "[INITIAL STATE] Central 'Core' icon at center screen, 0% opacity, surrounded by 4 smaller 'Agent' icons (invisible). [ENTRANCE] Core icon scales up from 0% to 100% over 0.4s with bounce ease; smaller agents pop out from the core at 0.7s. [MAIN ANIMATION] All 4 agent icons orbit the center core slowly (360 degrees over 5s) while connected by thin web-like lines. [ACTIVE STATE] Core icon is 200px orange (#FF9500), agents are 80px white. Lines are 1px semi-transparent white. [EXIT/HOLD] Holds static through the sentence end. [STYLE NOTES] Complex but clean system diagram, sophisticated motion.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 10,
+    "start": 24.92,
+    "end": 27.44,
+    "text": "then you can build your old Agentic AI modules and ease your work.",
+    "motion": {
+      "type": "chart",
+      "prompt": "[INITIAL STATE] A horizontal flow chart with three empty boxes labeled 'TASK', 'AGENT', 'RESULT' at 0% opacity. [ENTRANCE] Boxes fade in sequentially from left to right (0.2s stagger) with a slight zoom-in. [MAIN ANIMATION] Animated arrows draw from TASK to AGENT to RESULT over 1.5s using a stroke-dashoffset animation; arrows are bright green (#30D158). [ACTIVE STATE] 50pt Inter Medium labels inside boxes, 3px white stroke boxes, green glowing arrows. [EXIT/HOLD] Holds static for 0.5s before a collective fade out. [STYLE NOTES] Workflow visualization, minimal tech style, centered.",
+      "position": "center",
+      "cover": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "image": null
+  },
+  {
+    "sentence_id": 11,
+    "start": 27.44,
+    "end": 29.64,
+    "text": "Thank you.",
+    "motion": null,
+    "image": null
+  },
+  {
+    "sentence_id": 12,
+    "start": 29.64,
+    "end": 29.94,
+    "text": "you.",
+    "motion": null,
+    "image": null
+  }
+]

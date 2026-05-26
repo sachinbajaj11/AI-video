@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line Annotator · Talking head B‑Roll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0a0a0f;
+  --surface:   #111118;
+  --surface2:  #1a1a24;
+  --border:    #2a2a3a;
+  --accent:    #00e5ff;
+  --accent2:   #ff3d6e;
+  --accent3:   #7c3aed;
+  --text:      #e8e8f0;
+  --muted:     #666680;
+  --success:   #00c97d;
+  --warning:   #ffb800;
+  --motion-c:  #ff6b35;
+  --broll-c:   #00c97d;
+  --image-c:   #a855f7;
+  --zoom-c:    #00e5ff;
+  --sub-c:     #ff3d6e;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════
+   HEADER  (fixed, full width)
+═══════════════════════════════════ */
+#header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(8,8,14,0.97);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+.logo { display:flex; align-items:center; gap:10px; }
+.logo-icon {
+  width:32px; height:32px; border-radius:8px;
+  background: linear-gradient(135deg,var(--accent),var(--accent3));
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.logo h1 { font-size:17px; font-weight:800; letter-spacing:-0.5px; }
+.logo h1 span { color:var(--accent); }
+.hbtns { display:flex; gap:10px; }
+
+.btn-save {
+  background:linear-gradient(135deg,var(--success),#009960); color:#000;
+  border:none; padding:7px 18px; border-radius:7px;
+  font-family:'Syne',sans-serif; font-size:12px; font-weight:800;
+  cursor:pointer; box-shadow:0 4px 20px rgba(0,201,125,.3); transition:.15s;
+}
+.btn-save:hover { transform:translateY(-1px); box-shadow:0 6px 28px rgba(0,201,125,.45); }
+.btn-save:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* ═══════════════════════════════════
+   STATS BAR  (fixed, full width)
+═══════════════════════════════════ */
+#statsBar {
+  position: fixed;
+  top: 56px; left: 0; right: 0;
+  height: 36px;
+  z-index: 99;
+  display: none;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;
+}
+.si { display:flex; align-items:center; gap:5px; }
+.sd { width:6px; height:6px; border-radius:50%; }
+.sd.l { background:var(--accent); }
+.sd.s { background:var(--muted); }
+.sd.g { background:var(--warning); }
+.sv { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:var(--text); }
+
+/* ═══════════════════════════════════
+   THREE-COLUMN BODY
+   Left: lines | Center: video | Right: thinking
+═══════════════════════════════════ */
+#body {
+  position: fixed;
+  top: 92px;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── LEFT: Lines ── */
+#linesCol {
+  width: 420px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 16px 16px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid var(--border);
+}
+
+/* ── CENTER: Video ── */
+#videoCol {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #07070d;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+/* ── RIGHT: Under Thinking placeholder ── */
+#thinkingCol {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  gap: 20px;
+}
+.thinking-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  opacity: 0.07;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  user-select: none;
+}
+
+/* ═══════════════════════════════════
+   VIDEO PANEL
+═══════════════════════════════════ */
+#videoPanel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+#videoWrap {
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#vid {
+  width: 100%;
+  display: block;
+  background: #000;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  max-height: calc(100vh - 200px);
+}
+
+/* custom scrub bar */
+#scrubTrack {
+  height: 3px;
+  background: var(--border);
+  cursor: pointer;
+  position: relative;
+}
+#scrubFill {
+  height: 100%;
+  background: var(--accent);
+  pointer-events: none;
+  width: 0%;
+  transition: width .08s linear;
+}
+#scrubTrack:hover #scrubFill { background:#fff; }
+
+/* vid controls */
+#vidControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  gap: 8px;
+}
+#vidTime {
+  font-family:'JetBrains Mono',monospace; font-size:13px;
+  color:var(--accent); font-weight:700; min-width:54px;
+}
+#vidDur {
+  font-family:'JetBrains Mono',monospace; font-size:11px;
+  color:var(--muted); min-width:48px; text-align:right;
+}
+.vctrls { display:flex; gap:6px; }
+.vbtn {
+  background:var(--surface2); border:1px solid var(--border); color:var(--text);
+  padding:5px 11px; border-radius:6px; font-size:12px; font-weight:700;
+  font-family:'Syne',sans-serif; cursor:pointer; transition:.12s;
+}
+.vbtn:hover { background:var(--border); }
+.vbtn.pp {
+  background:var(--accent); color:#000; border-color:var(--accent); min-width:62px;
+}
+.vbtn.pp:hover { opacity:.85; }
+
+/* active line box */
+#activeBox {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:9px; padding:12px 14px; transition:.2s;
+}
+#activeBox.lit { border-color:var(--accent); background:rgba(0,229,255,.04); }
+.ab-lbl {
+  font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:6px; display:flex; align-items:center; gap:6px;
+}
+.ab-dot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--accent2); box-shadow:0 0 5px var(--accent2);
+  animation:pulse 1.4s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.2} }
+#activeText { font-size:13px; line-height:1.5; color:var(--muted); font-style:italic; }
+#activeBox.lit #activeText { color:var(--text); font-style:normal; }
+
+/* ═══════════════════════════════════
+   LINE CARDS
+═══════════════════════════════════ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: visible;
+  animation: fadeUp .2s ease both;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+/* clip only the header's top corners */
+.ch { border-radius: 10px 10px 0 0; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.card:hover { border-color:#3a3a5a; }
+.card.active-card {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent), 0 4px 22px rgba(0,229,255,.12);
+}
+.card.type-skipped { background:rgba(10,10,16,.55); border-style:dashed; border-color:#252535; }
+.card.type-gap     { background:rgba(255,184,0,.03); border-color:rgba(255,184,0,.18); }
+
+.card.ann-motion   { border-color:var(--motion-c) !important; }
+.card.ann-broll    { border-color:var(--broll-c)  !important; }
+.card.ann-image    { border-color:var(--image-c)  !important; }
+.card.ann-zoom     { border-color:var(--zoom-c)   !important; }
+.card.ann-subtitle { border-color:var(--sub-c)    !important; }
+
+/* card header */
+.ch {
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.015);
+}
+.cidx { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); min-width:24px; }
+.ctag {
+  font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;
+  padding:2px 8px; border-radius:100px; white-space:nowrap;
+}
+.ctag.line    { background:rgba(0,229,255,.1);   color:var(--accent);  border:1px solid rgba(0,229,255,.2); }
+.ctag.skipped { background:rgba(255,255,255,.05); color:var(--muted);   border:1px solid var(--border); }
+.ctag.gap     { background:rgba(255,184,0,.08);  color:var(--warning); border:1px solid rgba(255,184,0,.2); }
+
+.ctiming {
+  display:flex; align-items:center; gap:4px; margin-left:auto;
+  font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted);
+}
+.tb {
+  background:var(--surface2); border:1px solid var(--border);
+  padding:2px 6px; border-radius:4px; color:var(--accent); font-size:10px;
+}
+.db {
+  background:rgba(0,201,125,.08); border:1px solid rgba(0,201,125,.2);
+  color:var(--success); padding:2px 6px; border-radius:4px; font-weight:700; font-size:10px;
+}
+.sbtn {
+  background:rgba(0,229,255,.08); border:1px solid rgba(0,229,255,.2);
+  color:var(--accent); padding:2px 8px; border-radius:4px;
+  font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700;
+  cursor:pointer; transition:.12s; margin-left:2px; white-space:nowrap;
+}
+.sbtn:hover { background:rgba(0,229,255,.2); }
+.wbtn {
+  background:none; border:1px solid var(--border); color:var(--muted);
+  font-family:'JetBrains Mono',monospace; font-size:10px;
+  padding:2px 7px; border-radius:4px; cursor:pointer; margin-left:2px; transition:.12s;
+}
+.wbtn:hover { background:var(--surface2); color:var(--text); }
+
+/* card body */
+.cb { padding:13px 14px; }
+
+.line-text {
+  font-size:14px; line-height:1.65; color:var(--text); margin-bottom:12px;
+}
+.card.type-skipped .line-text,
+.card.type-gap     .line-text {
+  color:var(--muted); font-style:italic; font-size:13px;
+}
+
+/* word stamps */
+.wstamps {
+  display:none; flex-wrap:wrap; gap:5px;
+  margin-bottom:12px; padding:10px;
+  background:var(--surface2); border:1px solid var(--border); border-radius:8px;
+}
+.wstamps.open { display:flex; }
+.wchip {
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:5px; padding:4px 8px; cursor:pointer; transition:.1s;
+}
+.wchip:hover { border-color:var(--accent); }
+.wchip .w { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text); }
+.wchip .t { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); }
+
+/* annotation type row */
+.type-sel { display:flex; gap:6px; flex-wrap:wrap; }
+.tbtn {
+  padding:6px 13px; border-radius:100px;
+  border:1.5px solid var(--border); background:transparent;
+  font-family:'Syne',sans-serif; font-size:11px; font-weight:700;
+  cursor:pointer; transition:.15s; color:var(--muted);
+}
+.tbtn:hover { border-color:var(--muted); color:var(--text); }
+.tbtn.active[data-t="motion"]   { background:var(--motion-c); border-color:var(--motion-c); color:#000; }
+.tbtn.active[data-t="broll"]    { background:var(--broll-c);  border-color:var(--broll-c);  color:#000; }
+.tbtn.active[data-t="image"]    { background:var(--image-c);  border-color:var(--image-c);  color:#fff; }
+.tbtn.active[data-t="zoom"]     { background:var(--zoom-c);   border-color:var(--zoom-c);   color:#000; }
+.tbtn.active[data-t="subtitle"] { background:var(--sub-c);    border-color:var(--sub-c);    color:#fff; }
+
+/* option panel */
+.opanel {
+  display:none; margin-top:12px; padding:14px;
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:10px; flex-direction:column; gap:11px;
+}
+.opanel.open { display:flex; }
+
+.olabel {
+  font-size:10px; font-weight:700; text-transform:uppercase;
+  letter-spacing:1.5px; color:var(--muted); margin-bottom:5px;
+}
+.oinput {
+  width:100%; background:var(--surface); border:1px solid var(--border);
+  border-radius:7px; padding:8px 11px;
+  font-family:'Syne',sans-serif; font-size:13px; color:var(--text);
+  resize:none; transition:.15s;
+}
+.oinput:focus { outline:none; border-color:var(--accent); }
+.oinput::placeholder { color:var(--muted); }
+.orow { display:flex; gap:9px; }
+.orow > div { flex:1; }
+
+.uzone {
+  border:1.5px dashed var(--border); border-radius:7px;
+  padding:14px; text-align:center; font-size:12px; color:var(--muted);
+  cursor:pointer; transition:.15s; position:relative;
+}
+.uzone:hover { border-color:var(--image-c); color:var(--image-c); }
+.uzone input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+.uname { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--image-c); margin-top:4px; }
+
+.ogrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:5px; }
+.ochip {
+  background:var(--surface); border:1.5px solid var(--border);
+  border-radius:7px; padding:7px 8px;
+  text-align:center; font-size:11px; font-weight:700;
+  cursor:pointer; transition:.15s; color:var(--muted);
+}
+.ochip:hover { border-color:var(--muted); color:var(--text); }
+.ochip.active { background:var(--zoom-c); border-color:var(--zoom-c); color:#000; }
+
+.rrow { display:flex; align-items:center; gap:8px; }
+.rrow span { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); white-space:nowrap; }
+.rrow input[type=range] { flex:1; accent-color:var(--zoom-c); }
+.rval { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); min-width:36px; text-align:right; }
+
+select.oinput {
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666680'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 11px center;
+  padding-right:30px; cursor:pointer;
+}
+select.oinput option { background:var(--surface2); }
+
+/* ═══════════════════════════════════
+   MISC
+═══════════════════════════════════ */
+.loading {
+  text-align:center; padding:60px 20px;
+  color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:13px;
+}
+.spinner {
+  width:28px; height:28px; border:2px solid var(--border); border-top-color:var(--accent);
+  border-radius:50%; animation:spin .7s linear infinite; margin:0 auto 14px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.toast {
+  position:fixed; bottom:24px; right:24px;
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:10px; padding:11px 18px; font-size:12px;
+  z-index:500; transition:.3s; opacity:0; transform:translateY(8px); pointer-events:none;
+  font-family:'JetBrains Mono',monospace;
+}
+.toast.show   { opacity:1; transform:translateY(0); }
+.toast.success { border-color:var(--success); color:var(--success); }
+.toast.error   { border-color:var(--accent2); color:var(--accent2); }
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <h1>Line <span>Annotator</span></h1>
+  </div>
+  <div class="hbtns">
+    <button class="btn-save" id="saveBtn" onclick="saveToServer()">💾 Save JSON</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div id="statsBar">
+  <div class="si"><div class="sd l"></div><span class="sv" id="sLines">0</span>&nbsp;lines</div>
+  <div class="si"><div class="sd s"></div><span class="sv" id="sSkip">0</span>&nbsp;skipped</div>
+  <div class="si"><div class="sd g"></div><span class="sv" id="sGaps">0</span>&nbsp;gaps</div>
+  <div class="si">⏱&nbsp;<span class="sv" id="sDur">—</span>&nbsp;total</div>
+  <div class="si" style="margin-left:auto">✓&nbsp;<span class="sv" id="sAnn">0</span>&nbsp;annotated</div>
+</div>
+
+<!-- BODY -->
+<div id="body">
+
+  <!-- LEFT: Lines -->
+  <div id="linesCol">
+    <div class="loading"><div class="spinner"></div>Loading lines…</div>
+  </div>
+
+  <!-- CENTER: Video -->
+  <div id="videoCol">
+    <div id="videoPanel">
+
+      <div id="videoWrap">
+        <video id="vid" preload="metadata" muted>
+          <source src="/input/video.mp4" type="video/mp4">
+        </video>
+        <div id="scrubTrack" onclick="scrub(event)">
+          <div id="scrubFill"></div>
+        </div>
+        <div id="vidControls">
+          <span id="vidTime">0.00s</span>
+          <div class="vctrls">
+            <button class="vbtn" onclick="skip(-5)">−5s</button>
+            <button class="vbtn pp" id="ppBtn" onclick="togglePlay()">▶ Play</button>
+            <button class="vbtn" onclick="skip(5)">+5s</button>
+          </div>
+          <span id="vidDur">—</span>
+        </div>
+      </div>
+
+      <div id="activeBox">
+        <div class="ab-lbl"><span class="ab-dot"></span>Active Line</div>
+        <div id="activeText">Click any line card to seek the video</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: Under Thinking placeholder -->
+  <div id="thinkingCol">
+    <div class="thinking-title">Under Thinking</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+let data = [];
+let annotations = {};
+let activeIdx = null;
+const vid = document.getElementById('vid');
+const ppBtn = document.getElementById('ppBtn');
+
+/* ── video ───────────────────────── */
+vid.addEventListener('loadedmetadata', () => {
+  document.getElementById('vidDur').textContent = vid.duration.toFixed(2) + 's';
+  if (vid.videoWidth >= vid.videoHeight) {
+    vid.style.aspectRatio = '16/9';
+  } else {
+    vid.style.aspectRatio = '9/16';
+  }
+});
+vid.addEventListener('timeupdate', () => {
+  const t = vid.currentTime;
+  document.getElementById('vidTime').textContent = t.toFixed(2) + 's';
+  if (vid.duration) document.getElementById('scrubFill').style.width = (t/vid.duration*100)+'%';
+  autoHighlight(t);
+});
+vid.addEventListener('play',  () => ppBtn.textContent = '⏸ Pause');
+vid.addEventListener('pause', () => ppBtn.textContent = '▶ Play');
+vid.addEventListener('error', () => {
+  document.getElementById('videoWrap').innerHTML = `
+    <div style="padding:40px 20px;text-align:center;color:var(--muted)">
+      <div style="font-size:34px;margin-bottom:10px">📹</div>
+      <div style="font-weight:700;color:var(--text);margin-bottom:6px">Video not found</div>
+      <div style="font-size:12px">Ensure <code style="color:var(--accent)">input/video.mp4</code> exists in project root</div>
+    </div>`;
+});
+
+function togglePlay() { vid.paused ? vid.play() : vid.pause(); }
+function skip(s) { vid.currentTime = Math.max(0, Math.min(vid.duration||0, vid.currentTime+s)); }
+function scrub(e) {
+  const r = document.getElementById('scrubTrack').getBoundingClientRect();
+  if (vid.duration) vid.currentTime = Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*vid.duration;
+}
+
+function seekTo(time, idx, e) {
+  if (e) e.stopPropagation();
+  vid.currentTime = time;
+  setActive(idx);
+}
+
+function setActive(idx) {
+  if (idx === activeIdx) return;
+  activeIdx = idx;
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active-card'));
+  const card = document.getElementById('c'+idx);
+  if (card) {
+    card.classList.add('active-card');
+    card.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  const box = document.getElementById('activeBox');
+  const entry = data[idx];
+  if (entry) {
+    box.classList.add('lit');
+    document.getElementById('activeText').textContent =
+      entry.text || `— ${(entry.duration||0).toFixed(2)}s silence —`;
+  }
+}
+
+function autoHighlight(t) {
+  for (let i = 0; i < data.length; i++) {
+    const e = data[i];
+    if (t >= (e.start||0) && t <= (e.end||0) && i !== activeIdx) { setActive(i); break; }
+  }
+}
+
+/* ── load / render ───────────────── */
+async function loadLines() {
+  try {
+    const r = await fetch('/api/load_lines');
+    const j = await r.json();
+    data = j.lines || [];
+    if (!data.length) {
+      document.getElementById('linesCol').innerHTML =
+        '<div class="loading">No lines found. <a href="/" style="color:var(--accent)">Go back.</a></div>';
+      return;
+    }
+    render();
+  } catch {
+    document.getElementById('linesCol').innerHTML =
+      '<div class="loading" style="color:var(--accent2)">Could not load. Is the server running?</div>';
+  }
+}
+
+function render() {
+  const col = document.getElementById('linesCol');
+  col.innerHTML = '';
+
+  document.getElementById('sLines').textContent = data.filter(d=>d.type==='line').length;
+  document.getElementById('sSkip').textContent  = data.filter(d=>d.type==='skipped').length;
+  document.getElementById('sGaps').textContent  = data.filter(d=>d.type==='gap').length;
+  document.getElementById('sDur').textContent   = ((data[data.length-1]||{}).end||0).toFixed(1)+'s';
+  document.getElementById('statsBar').style.display = 'flex';
+  updateAnnCount();
+
+  data.forEach((entry, i) => {
+    const card = mkCard(entry, i);
+    card.style.animationDelay = Math.min(i*.02,.4)+'s';
+    col.appendChild(card);
+  });
+}
+
+function mkCard(entry, i) {
+  const ann = annotations[i] || {};
+  const annCls = ann.contentType ? ` ann-${ann.contentType}` : '';
+
+  const card = document.createElement('div');
+  card.className = `card type-${entry.type}${annCls}`;
+  card.id = 'c'+i;
+  card.addEventListener('click', e => {
+    if (e.target.closest('button,input,select,textarea,.type-sel,.opanel,.wstamps')) return;
+    seekTo(entry.start||0, i, null);
+  });
+
+  const dispText = entry.type==='gap'
+    ? `— ${(entry.duration||0).toFixed(2)}s silence —`
+    : esc(entry.text||'');
+
+  const wBtn = entry.type==='line'
+    ? `<button class="wbtn" onclick="toggleWS(${i});event.stopPropagation()">words ▾</button>` : '';
+  const wStamps = entry.type==='line'
+    ? `<div class="wstamps" id="ws${i}">${mkWordChips(entry,i)}</div>` : '';
+
+  card.innerHTML = `
+    <div class="ch">
+      <span class="cidx">#${i}</span>
+      <span class="ctag ${entry.type}">${entry.type}</span>
+      <div class="ctiming">
+        <span class="tb">${(entry.start||0).toFixed(2)}s</span>
+        <span style="color:var(--border)">→</span>
+        <span class="tb">${(entry.end||0).toFixed(2)}s</span>
+        <span class="db">${(entry.duration||0).toFixed(2)}s</span>
+        <button class="sbtn" onclick="seekTo(${entry.start||0},${i},event)">▶ seek</button>
+        ${wBtn}
+      </div>
+    </div>
+    <div class="cb">
+      <div class="line-text">${dispText}</div>
+      ${wStamps}
+      ${mkTypeSel(i, ann)}
+      <div class="opanel ${ann.contentType?'open':''}" id="op${i}">${mkOptHtml(i,ann.contentType,ann)}</div>
+    </div>`;
+
+  return card;
+}
+
+function mkWordChips(entry, ci) {
+  const ws = (entry.text||'').trim().split(/\s+/).filter(Boolean);
+  if (!ws.length) return '';
+  const pw = entry.duration / ws.length;
+  return ws.map((w,wi) => {
+    const s = entry.start + wi*pw, e2 = s+pw;
+    return `<div class="wchip" onclick="seekTo(${s.toFixed(3)},${ci},event)">
+      <span class="w">${esc(w)}</span>
+      <span class="t">${s.toFixed(2)}→${e2.toFixed(2)}</span>
+    </div>`;
+  }).join('');
+}
+
+function mkTypeSel(idx, ann) {
+  const types  = ['motion','broll','image','zoom','subtitle'];
+  const labels = {motion:'⚡ Motion',broll:'🎥 B-Roll',image:'🖼 Image',zoom:'🔍 Zoom',subtitle:'💬 Subtitle'};
+  return `<div class="type-sel" id="ts${idx}">${
+    types.map(t=>`<button class="tbtn ${ann.contentType===t?'active':''}" data-t="${t}"
+      onclick="selType(${idx},'${t}');event.stopPropagation()">${labels[t]}</button>`).join('')
+  }</div>`;
+}
+
+function mkOptHtml(idx, type, ann={}) {
+  if (!type) return '';
+  const sel = (opts,key) => opts.map(s=>`<option ${ann[key]===s?'selected':''}>${s}</option>`).join('');
+
+  if (type==='motion') return `
+    <div><div class="olabel">Motion Graphic Prompt</div>
+    <textarea class="oinput" rows="3" placeholder="e.g. Flying numbers showing GDP growth"
+      onchange="saveOpt(${idx},'prompt',this.value)">${ann.prompt||''}</textarea></div>
+    <div><div class="olabel">Style</div>
+    <select class="oinput" onchange="saveOpt(${idx},'style',this.value)">
+      <option value="">Select…</option>${sel(['Minimal & Clean','Kinetic Typography','Data Visualization','3D / Dimensional','Abstract / Artistic','News / Corporate'],'style')}
+    </select></div>`;
+
+  if (type==='broll') return `
+    <div><div class="olabel">B‑Roll Description</div>
+    <textarea class="oinput" rows="2" placeholder="e.g. People working on laptops in a modern open office"
+      onchange="saveOpt(${idx},'description',this.value)">${ann.description||''}</textarea></div>
+
+    <div class="orow">
+      <div><div class="olabel">Mood</div>
+      <select class="oinput" onchange="saveOpt(${idx},'mood',this.value)">
+        <option value="">Select…</option>${sel(['Professional','Energetic','Calm','Dramatic','Futuristic','Warm'],'mood')}
+      </select></div>
+      <div><div class="olabel">Shot Type</div>
+      <select class="oinput" onchange="saveOpt(${idx},'shot',this.value)">
+        <option value="">Select…</option>${sel(['Wide Shot','Close Up','Medium Shot','Aerial','POV','Time-lapse'],'shot')}
+      </select></div>
+    </div>
+
+    <!--- talking‑head specific B‑Roll categories (UI, interview, establishing, product) -->
+    <div><div class="olabel">B‑Roll Category (talking head focused)</div>
+    <div class="ogrid" style="grid-template-columns:repeat(3,1fr);">${
+      ['UI / screen recording','Interview','Establishing shot','Product in use','Behind the scenes','Office / workspace',
+       'Stock footage','Customer testimonial','Whiteboard / explainer','Presentation slide'].map(s=>
+        `<div class="ochip ${ann.brollCategory===s?'active':''}"
+          onclick="selChip(${idx},'brollCategory','${s}',this)">${s}</div>`).join('')}
+    </div></div>
+
+    <div class="orow">
+      <div><div class="olabel">Camera movement</div>
+      <select class="oinput" onchange="saveOpt(${idx},'cameraMovement',this.value)">
+        <option value="">Select…</option>${sel(['Static','Pan','Tilt','Tracking','Handheld','Slider','Crane','Drone'],'cameraMovement')}
+      </select></div>
+      <div><div class="olabel">Lighting</div>
+      <select class="oinput" onchange="saveOpt(${idx},'lighting',this.value)">
+        <option value="">Select…</option>${sel(['Natural daylight','Golden hour','Studio soft','High contrast','Night / artificial','Neon / futuristic'],'lighting')}
+      </select></div>
+    </div>
+    `;
+
+  if (type==='image') return `
+    <div><div class="olabel">AI Image Prompt</div>
+    <textarea class="oinput" rows="3" placeholder="e.g. Futuristic city with AI neural network overlay"
+      onchange="saveOpt(${idx},'prompt',this.value)">${ann.prompt||''}</textarea></div>
+    <div><div class="olabel">— or Upload Image —</div>
+    <div class="uzone"><input type="file" accept="image/*" id="img${idx}" onchange="handleUpload(${idx},this)">
+    📁 Click to upload<div class="uname" id="iname${idx}">${ann.uploadedFileName?'✓ '+ann.uploadedFileName:''}</div></div></div>
+    <div><div class="olabel">Style</div>
+    <select class="oinput" onchange="saveOpt(${idx},'imgStyle',this.value)">
+      <option value="">Select…</option>${sel(['Photorealistic','Illustration','Flat Design','3D Render','Cinematic','Abstract'],'imgStyle')}
+    </select></div>`;
+
+  if (type==='zoom') return `
+    <div><div class="olabel">Zoom Style</div>
+    <div class="ogrid">${['Slow Zoom In','Fast Zoom In','Slow Zoom Out','Fast Zoom Out','Punch Zoom','Fade + Zoom','Whip Zoom','Ken Burns'].map(s=>
+      `<div class="ochip ${ann.zoomStyle===s?'active':''}" onclick="selChip(${idx},'zoomStyle','${s}',this)">${s}</div>`).join('')}
+    </div></div>
+    <div><div class="olabel">Zoom Scale</div>
+    <div class="rrow"><span>1×</span>
+    <input type="range" min="1" max="3" step=".1" value="${ann.zoomScale||1.2}"
+      oninput="updRange(${idx},'zoomScale',this,'zsv${idx}','×')">
+    <span>3×</span><span class="rval" id="zsv${idx}">${ann.zoomScale||1.2}×</span></div></div>
+    <div><div class="olabel">Duration</div>
+    <div class="rrow"><span>.1s</span>
+    <input type="range" min=".1" max="3" step=".1" value="${ann.zoomDuration||.5}"
+      oninput="updRange(${idx},'zoomDuration',this,'zdv${idx}','s')">
+    <span>3s</span><span class="rval" id="zdv${idx}">${ann.zoomDuration||.5}s</span></div></div>
+    <div><div class="olabel">Easing</div>
+    <select class="oinput" onchange="saveOpt(${idx},'zoomEasing',this.value)">
+      <option value="">Select…</option>${sel(['Linear','Ease In','Ease Out','Ease In-Out','Bounce','Elastic'],'zoomEasing')}
+    </select></div>`;
+
+  if (type==='subtitle') return `
+    <div><div class="olabel">Subtitle Style</div>
+    <select class="oinput" onchange="saveOpt(${idx},'subtitleStyle',this.value)">
+      <option value="">Select…</option>${sel(['Bold Center','Lower Third','Typewriter','Word by Word','Highlight Each Word','Karaoke'],'subtitleStyle')}
+    </select></div>
+    <div><div class="olabel">Font Weight</div>
+    <div class="ogrid" style="grid-template-columns:repeat(4,1fr)">${['Light','Regular','Bold','Black'].map(s=>
+      `<div class="ochip ${ann.fontWeight===s?'active':''}"
+        style="${ann.fontWeight===s?'background:var(--sub-c);border-color:var(--sub-c);color:#fff':''}"
+        onclick="selChip(${idx},'fontWeight','${s}',this,'sub')">${s}</div>`).join('')}
+    </div></div>
+    <div class="orow">
+      <div><div class="olabel">Text Color</div>
+      <input type="color" value="${ann.textColor||'#ffffff'}" class="oinput"
+        style="height:40px;padding:4px 6px;cursor:pointer" onchange="saveOpt(${idx},'textColor',this.value)"></div>
+      <div><div class="olabel">Highlight Color</div>
+      <input type="color" value="${ann.highlightColor||'#00e5ff'}" class="oinput"
+        style="height:40px;padding:4px 6px;cursor:pointer" onchange="saveOpt(${idx},'highlightColor',this.value)"></div>
+    </div>
+    <div><div class="olabel">Animation In</div>
+    <select class="oinput" onchange="saveOpt(${idx},'animIn',this.value)">
+      <option value="">Select…</option>${sel(['Fade In','Slide Up','Slide Down','Pop','Blur In','Scale Up'],'animIn')}
+    </select></div>`;
+
+  return '';
+}
+
+/* ── interactions ────────────────── */
+function toggleWS(idx) { document.getElementById('ws'+idx).classList.toggle('open'); }
+
+function selType(idx, type) {
+  if (!annotations[idx]) annotations[idx] = {};
+  const same = annotations[idx].contentType === type;
+  annotations[idx].contentType = same ? null : type;
+
+  document.querySelectorAll(`#ts${idx} .tbtn`).forEach(b =>
+    b.classList.toggle('active', !same && b.dataset.t===type));
+
+  const panel = document.getElementById('op'+idx);
+  if (!same) { panel.innerHTML = mkOptHtml(idx, type, annotations[idx]); panel.classList.add('open'); }
+  else        { panel.innerHTML = ''; panel.classList.remove('open'); }
+
+  const entryType = data[idx]?.type || 'line';
+  const card = document.getElementById('c'+idx);
+  const wasActive = card.classList.contains('active-card');
+  card.className = `card type-${entryType}${!same?' ann-'+type:''}${wasActive?' active-card':''}`;
+  updateAnnCount();
+  autoSave(idx);   // ← save type selection immediately
+}
+
+function saveOpt(idx, key, val) {
+  if (!annotations[idx]) annotations[idx] = {};
+  annotations[idx][key] = val;
+  autoSave(idx);   // ← persist to backend on every field change
+}
+
+// Debounce map so rapid typing doesn't flood the server
+const _saveTimers = {};
+function autoSave(idx) {
+  clearTimeout(_saveTimers[idx]);
+  _saveTimers[idx] = setTimeout(async () => {
+    const ann = annotations[idx] || {};
+    try {
+      const res = await fetch('/api/save_annotation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ line_index: idx, annotation: ann })
+      });
+      const json = await res.json();
+      if (json.success) {
+        // Show a small green dot on the card to confirm save
+        const card = document.getElementById('c' + idx);
+        if (card) {
+          card.style.setProperty('--save-flash', '1');
+          setTimeout(() => card.style.removeProperty('--save-flash'), 800);
+        }
+      } else {
+        console.warn('Save annotation failed:', json.error);
+      }
+    } catch (e) {
+      console.warn('autoSave error:', e);
+    }
+  }, 600); // 600ms debounce — waits for user to stop typing
+}
+
+function selChip(idx, key, val, el, theme) {
+  saveOpt(idx, key, val);   // saveOpt already calls autoSave
+  el.closest('.ogrid').querySelectorAll('.ochip').forEach(c => {
+    c.classList.remove('active');
+    c.style.background = c.style.borderColor = c.style.color = '';
+  });
+  if (theme==='sub') {
+    el.style.background = 'var(--sub-c)';
+    el.style.borderColor = 'var(--sub-c)';
+    el.style.color = '#fff';
+  } else { el.classList.add('active'); }
+}
+
+function updRange(idx, key, el, vid2, suffix) {
+  saveOpt(idx, key, parseFloat(el.value));
+  document.getElementById(vid2).textContent = el.value + suffix;
+}
+
+function handleUpload(idx, input) {
+  const file = input.files[0];
+  if (!file) return;
+  saveOpt(idx, 'uploadedFileName', file.name);
+  const el = document.getElementById('iname'+idx);
+  if (el) el.textContent = '✓ '+file.name;
+}
+
+function updateAnnCount() {
+  document.getElementById('sAnn').textContent =
+    Object.values(annotations).filter(a=>a.contentType).length;
+}
+
+/* ── save to server ──────────────── */
+async function saveToServer() {
+  if (!data.length) { toast('error','✗ No data to save'); return; }
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = '⏳ Saving…';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/save_all_annotations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ annotations })
+    });
+    const json = await res.json();
+    if (json.success) {
+      toast('success', `✓ Saved ${json.annotated} annotated lines → output/annotated_lines.json`);
+    } else {
+      toast('error', '✗ Save failed: ' + (json.error || 'unknown error'));
+    }
+  } catch(e) {
+    toast('error', '✗ Server error: ' + e.message);
+  } finally {
+    btn.textContent = '💾 Save JSON';
+    btn.disabled = false;
+  }
+}
+
+function toast(type, msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = `toast ${type} show`;
+  setTimeout(()=>el.classList.remove('show'), 3000);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+loadLines();
+</script>
+</body>
+</html>

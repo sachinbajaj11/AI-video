@@ -1,0 +1,19 @@
+{
+  "soft_whoosh": {
+    "src": "sounds/soft_whoosh.wav",
+    "loop": false,
+    "volume": 0.25
+  },
+  "impact_pop": {
+    "src": "sounds/impact_pop.wav",
+    "loop": false,
+    "volume": 0.6
+  },
+  "data_countup": {
+    "src": "sounds/data_tick.wav",
+    "loop": true,
+    "fadeIn": 0.1,
+    "fadeOut": 0.1,
+    "volume": 0.2
+  }
+}

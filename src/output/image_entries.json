@@ -1,0 +1,24 @@
+[
+  {
+    "index": 5,
+    "start": 16.34,
+    "end": 18.24,
+    "duration": 1.9,
+    "narration": "Second, master chat GPT.",
+    "source": "prompt",
+    "prompt": "An Image of chatGPT UI where the chatbox have follow Sachin Bajaj",
+    "file_path": "",
+    "style": "Photorealistic"
+  },
+  {
+    "index": 11,
+    "start": 33.94,
+    "end": 35.5,
+    "duration": 1.56,
+    "narration": "build your own agent AI models",
+    "source": "file",
+    "prompt": "",
+    "file_path": "input/Agentic AI.png",
+    "style": null
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "type": "skipped",
+    "index": 0,
+    "text": "Global GDP is changing.",
+    "start": 2.16,
+    "end": 3.6,
+    "duration": 1.44,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 1,
+    "text": "AI contributes 31 % to the global GDP.",
+    "start": 4.04,
+    "end": 6.5,
+    "duration": 2.46,
+    "edit": true
+  },
+  {
+    "type": "skipped",
+    "index": 2,
+    "text": "So how can you benefit from it?",
+    "start": 7.06,
+    "end": 8.48,
+    "duration": 1.42,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 3,
+    "text": "First, master AI tools.",
+    "start": 8.94,
+    "end": 10.34,
+    "duration": 1.4,
+    "edit": true
+  },
+  {
+    "type": "skipped",
+    "index": 4,
+    "text": "Use AI tools in a daily life to automate your work and you are already ahead of the trend.",
+    "start": 10.84,
+    "end": 15.66,
+    "duration": 4.82,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 5,
+    "text": "Second, master chat GPT.",
+    "start": 16.34,
+    "end": 18.24,
+    "duration": 1.9,
+    "edit": true
+  },
+  {
+    "type": "gap",
+    "index": 6,
+    "text": "",
+    "start": 18.24,
+    "end": 18.5,
+    "duration": 0.26,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 7,
+    "text": "Chat GPT is the currently most trending and most efficient AI tool",
+    "start": 18.5,
+    "end": 22.8,
+    "duration": 4.3,
+    "edit": true
+  },
+  {
+    "type": "skipped",
+    "index": 8,
+    "text": "which you can use to stay updated. Third, master agent AI.",
+    "start": 22.8,
+    "end": 28.34,
+    "duration": 5.54,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 9,
+    "text": "Build your own agent AI models and automate your work.",
+    "start": 28.88,
+    "end": 32.32,
+    "duration": 3.44,
+    "edit": true
+  },
+  {
+    "type": "skipped",
+    "index": 10,
+    "text": "If you master and",
+    "start": 32.94,
+    "end": 33.94,
+    "duration": 1,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 11,
+    "text": "build your own agent AI models",
+    "start": 33.94,
+    "end": 35.5,
+    "duration": 1.56,
+    "edit": true
+  },
+  {
+    "type": "skipped",
+    "index": 12,
+    "text": "then you are already ahead of the trend and no one can replace you.",
+    "start": 35.5,
+    "end": 39.58,
+    "duration": 4.08,
+    "edit": false
+  },
+  {
+    "type": "line",
+    "index": 13,
+    "text": "Fourth, follow us.",
+    "start": 40.18,
+    "end": 41.46,
+    "duration": 1.28,
+    "edit": true
+  }
+]

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+    }
+
+    .motion-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        ellipse at top center, 
+        #0a1a2f 0%, 
+        #050a0f 40%, 
+        #000000 100%
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+      animation: particleDrift 30s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(48, 209, 88, 0.05) 0%,
+        rgba(0, 0, 0, 0) 50%,
+        rgba(48, 209, 88, 0.03) 100%
+      );
+      pointer-events: none;
+    }
+
+    .glass-panel {
+      position: relative;
+      background: rgba(15, 20, 30, 0.4);
+      backdrop-filter: blur(40px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 40px;
+      padding: 100px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    }
+
+    .highlight-wrapper {
+      position: relative;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+    }
+
+    .highlight-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #30D158;
+      border-radius: 12px;
+      z-index: 1;
+      transform: scaleX(0);
+    }
+
+    .phrase {
+      font-family: 'Inter', sans-serif;
+      font-size: 120px; /* Approx 90pt */
+      font-weight: 600;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .label-accent {
+      font-family: 'JetBrains Mono', monospace;
+      color: #30D158;
+      font-size: 24px;
+      letter-spacing: 0.4em;
+      margin-bottom: 20px;
+      opacity: 0.6;
+    }
+  </style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// INJECTED: GSAP FORCED TIMELINE SYNC FOR FRAME RENDERING
+// ═══════════════════════════════════════════════════════════════════════════
+(function() {
+  console.log("[SCENE] Installing GSAP forced timeline sync");
+  
+  window.__SCENE_TIME__ = 0;
+  let syncInstalled = false;
+  
+  function installSync() {
+    if (syncInstalled) return;
+    
+    // Wait for GSAP to load
+    if (!window.gsap || !window.gsap.globalTimeline) {
+      setTimeout(installSync, 50);
+      return;
+    }
+    
+    syncInstalled = true;
+    console.log("[SCENE] GSAP detected, overriding ticker");
+    
+    // Disable lag smoothing for deterministic rendering
+    window.gsap.ticker.lagSmoothing(0);
+    
+    // Listen for time updates from parent
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "SET_TIME") {
+        window.__SCENE_TIME__ = e.data.time;
+        
+        // Method 1: Directly seek the global timeline
+        if (window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(e.data.time);
+        }
+        
+        // Method 2: Force update root (belt and suspenders)
+        if (window.gsap.updateRoot) {
+          window.gsap.updateRoot(e.data.time);
+        }
+      }
+    });
+    
+    // Notify parent we're ready
+    window.parent.postMessage({ type: "SCENE_READY" }, "*");
+    console.log("[SCENE] SCENE_READY sent to parent");
+  }
+  
+  // Install when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSync);
+  } else {
+    installSync();
+  }
+  
+  // Also try immediately
+  installSync();
+})();
+// ═══════════════════════════════════════════════════════════════════════════
+</script>
+
+</head>
+<body>
+  <div class="motion-container">
+    <div class="particles"></div>
+    <div class="gradient-overlay"></div>
+    
+    <div class="glass-panel">
+      <div class="label-accent">COMPUTATIONAL INTELLIGENCE</div>
+      
+      <div class="highlight-wrapper" id="block1">
+        <div class="highlight-bg"></div>
+        <div class="phrase">DATA SCIENCE</div>
+      </div>
+
+      <div class="highlight-wrapper" id="block2">
+        <div class="highlight-bg"></div>
+        <div class="phrase">MACHINE LEARNING</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const tl = gsap.timeline();
+
+      // Setup
+      gsap.set('.highlight-bg', { scaleX: 0, transformOrigin: 'center' });
+
+      // Entrance Animations
+      tl.to('#block1', {
+        opacity: 1,
+        y: -30,
+        duration: 0.7,
+        ease: 'power3.out'
+      }, 0.1);
+
+      tl.to('#block2', {
+        opacity: 1,
+        y: -30,
+        duration: 0.7,
+        ease: 'power3.out'
+      }, 0.4);
+
+      // Highlight Expansion
+      tl.to('.highlight-bg', {
+        scaleX: 1,
+        duration: 0.6,
+        ease: 'power2.inOut',
+        stagger: 0.1
+      }, 1.2);
+
+      // Cinematic Exit (Adjusted to meet the ~2.32s limit)
+      tl.to('.motion-container', {
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power2.in'
+      }, 2.0);
+    });
+  </script>
+</body>
+</html>

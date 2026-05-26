@@ -1,0 +1,522 @@
+[
+  {
+    "word": "Global",
+    "start": 0.86,
+    "end": 1.54
+  },
+  {
+    "word": "economy",
+    "start": 1.54,
+    "end": 2.04
+  },
+  {
+    "word": "is",
+    "start": 2.04,
+    "end": 2.2
+  },
+  {
+    "word": "changing",
+    "start": 2.2,
+    "end": 2.58
+  },
+  {
+    "word": "and",
+    "start": 2.58,
+    "end": 3.28
+  },
+  {
+    "word": "the",
+    "start": 3.28,
+    "end": 3.42
+  },
+  {
+    "word": "reason",
+    "start": 3.42,
+    "end": 3.62
+  },
+  {
+    "word": "will",
+    "start": 3.62,
+    "end": 3.92
+  },
+  {
+    "word": "shock",
+    "start": 3.92,
+    "end": 4.26
+  },
+  {
+    "word": "you.",
+    "start": 4.26,
+    "end": 4.7
+  },
+  {
+    "word": "And",
+    "start": 4.9,
+    "end": 5.38
+  },
+  {
+    "word": "the",
+    "start": 5.38,
+    "end": 5.52
+  },
+  {
+    "word": "answer",
+    "start": 5.52,
+    "end": 5.74
+  },
+  {
+    "word": "is",
+    "start": 5.74,
+    "end": 6.24
+  },
+  {
+    "word": "AI.",
+    "start": 6.24,
+    "end": 6.62
+  },
+  {
+    "word": "AI",
+    "start": 7.22,
+    "end": 7.56
+  },
+  {
+    "word": "contribute",
+    "start": 7.56,
+    "end": 8.06
+  },
+  {
+    "word": "31",
+    "start": 8.06,
+    "end": 8.58
+  },
+  {
+    "word": "%",
+    "start": 8.58,
+    "end": 9.14
+  },
+  {
+    "word": "to",
+    "start": 9.14,
+    "end": 9.34
+  },
+  {
+    "word": "the",
+    "start": 9.34,
+    "end": 9.44
+  },
+  {
+    "word": "global",
+    "start": 9.44,
+    "end": 9.62
+  },
+  {
+    "word": "economy",
+    "start": 9.62,
+    "end": 10.14
+  },
+  {
+    "word": "in",
+    "start": 10.14,
+    "end": 10.44
+  },
+  {
+    "word": "2026,",
+    "start": 10.44,
+    "end": 11.26
+  },
+  {
+    "word": "which",
+    "start": 11.74,
+    "end": 12.08
+  },
+  {
+    "word": "was",
+    "start": 12.08,
+    "end": 12.32
+  },
+  {
+    "word": "0",
+    "start": 12.32,
+    "end": 12.58
+  },
+  {
+    "word": ".5",
+    "start": 12.58,
+    "end": 13.04
+  },
+  {
+    "word": "%",
+    "start": 13.04,
+    "end": 13.46
+  },
+  {
+    "word": "back",
+    "start": 13.46,
+    "end": 13.72
+  },
+  {
+    "word": "in",
+    "start": 13.72,
+    "end": 13.94
+  },
+  {
+    "word": "2020.",
+    "start": 13.94,
+    "end": 14.66
+  },
+  {
+    "word": "And",
+    "start": 15.24,
+    "end": 15.66
+  },
+  {
+    "word": "it",
+    "start": 15.66,
+    "end": 15.94
+  },
+  {
+    "word": "rose",
+    "start": 15.94,
+    "end": 16.18
+  },
+  {
+    "word": "to",
+    "start": 16.18,
+    "end": 16.44
+  },
+  {
+    "word": "200",
+    "start": 16.44,
+    "end": 17.0
+  },
+  {
+    "word": "%",
+    "start": 17.0,
+    "end": 17.5
+  },
+  {
+    "word": "until",
+    "start": 17.5,
+    "end": 18.06
+  },
+  {
+    "word": "now",
+    "start": 18.06,
+    "end": 18.44
+  },
+  {
+    "word": "it",
+    "start": 18.44,
+    "end": 18.8
+  },
+  {
+    "word": "is",
+    "start": 18.8,
+    "end": 19.0
+  },
+  {
+    "word": "31",
+    "start": 19.0,
+    "end": 19.42
+  },
+  {
+    "word": "%",
+    "start": 19.42,
+    "end": 19.92
+  },
+  {
+    "word": "right",
+    "start": 19.92,
+    "end": 20.2
+  },
+  {
+    "word": "now",
+    "start": 20.2,
+    "end": 20.52
+  },
+  {
+    "word": "in",
+    "start": 20.52,
+    "end": 20.78
+  },
+  {
+    "word": "2026,",
+    "start": 20.78,
+    "end": 21.78
+  },
+  {
+    "word": "which",
+    "start": 22.16,
+    "end": 22.44
+  },
+  {
+    "word": "is",
+    "start": 22.44,
+    "end": 22.6
+  },
+  {
+    "word": "6",
+    "start": 22.6,
+    "end": 22.96
+  },
+  {
+    "word": "years.",
+    "start": 22.96,
+    "end": 23.28
+  },
+  {
+    "word": "In",
+    "start": 23.82,
+    "end": 24.04
+  },
+  {
+    "word": "the",
+    "start": 24.04,
+    "end": 24.16
+  },
+  {
+    "word": "6",
+    "start": 24.16,
+    "end": 24.4
+  },
+  {
+    "word": "years,",
+    "start": 24.4,
+    "end": 24.88
+  },
+  {
+    "word": "the",
+    "start": 25.1,
+    "end": 25.18
+  },
+  {
+    "word": "AI",
+    "start": 25.18,
+    "end": 25.48
+  },
+  {
+    "word": "contribution",
+    "start": 25.48,
+    "end": 26.32
+  },
+  {
+    "word": "to",
+    "start": 26.32,
+    "end": 26.68
+  },
+  {
+    "word": "the",
+    "start": 26.68,
+    "end": 26.8
+  },
+  {
+    "word": "GTP",
+    "start": 26.8,
+    "end": 27.14
+  },
+  {
+    "word": "rose",
+    "start": 27.14,
+    "end": 27.56
+  },
+  {
+    "word": "from",
+    "start": 27.56,
+    "end": 27.82
+  },
+  {
+    "word": "0",
+    "start": 27.82,
+    "end": 28.0
+  },
+  {
+    "word": ".5",
+    "start": 28.0,
+    "end": 28.34
+  },
+  {
+    "word": "%",
+    "start": 28.34,
+    "end": 28.86
+  },
+  {
+    "word": "to",
+    "start": 28.86,
+    "end": 29.08
+  },
+  {
+    "word": "31",
+    "start": 29.08,
+    "end": 29.42
+  },
+  {
+    "word": "%",
+    "start": 29.42,
+    "end": 29.84
+  },
+  {
+    "word": "which",
+    "start": 29.84,
+    "end": 30.36
+  },
+  {
+    "word": "is",
+    "start": 30.36,
+    "end": 30.52
+  },
+  {
+    "word": "shocking.",
+    "start": 30.52,
+    "end": 30.88
+  },
+  {
+    "word": "So",
+    "start": 31.4,
+    "end": 31.54
+  },
+  {
+    "word": "how",
+    "start": 31.54,
+    "end": 31.66
+  },
+  {
+    "word": "can",
+    "start": 31.66,
+    "end": 31.82
+  },
+  {
+    "word": "you",
+    "start": 31.82,
+    "end": 32.02
+  },
+  {
+    "word": "benefit",
+    "start": 32.02,
+    "end": 32.36
+  },
+  {
+    "word": "from",
+    "start": 32.36,
+    "end": 32.6
+  },
+  {
+    "word": "it?",
+    "start": 32.6,
+    "end": 32.8
+  },
+  {
+    "word": "First,",
+    "start": 33.2,
+    "end": 33.36
+  },
+  {
+    "word": "use",
+    "start": 33.82,
+    "end": 34.1
+  },
+  {
+    "word": "start",
+    "start": 34.1,
+    "end": 34.84
+  },
+  {
+    "word": "using",
+    "start": 34.84,
+    "end": 35.3
+  },
+  {
+    "word": "AI",
+    "start": 35.3,
+    "end": 35.66
+  },
+  {
+    "word": "tools.",
+    "start": 35.66,
+    "end": 35.92
+  },
+  {
+    "word": "If",
+    "start": 36.48,
+    "end": 36.78
+  },
+  {
+    "word": "you",
+    "start": 36.78,
+    "end": 36.86
+  },
+  {
+    "word": "start",
+    "start": 36.86,
+    "end": 37.1
+  },
+  {
+    "word": "using",
+    "start": 37.1,
+    "end": 37.48
+  },
+  {
+    "word": "AI",
+    "start": 37.48,
+    "end": 37.74
+  },
+  {
+    "word": "tools",
+    "start": 37.74,
+    "end": 38.06
+  },
+  {
+    "word": "and",
+    "start": 38.06,
+    "end": 38.3
+  },
+  {
+    "word": "automate",
+    "start": 38.3,
+    "end": 38.6
+  },
+  {
+    "word": "your",
+    "start": 38.6,
+    "end": 38.8
+  },
+  {
+    "word": "work,",
+    "start": 38.8,
+    "end": 39.08
+  },
+  {
+    "word": "then",
+    "start": 39.2,
+    "end": 39.3
+  },
+  {
+    "word": "you",
+    "start": 39.3,
+    "end": 39.46
+  },
+  {
+    "word": "are",
+    "start": 39.46,
+    "end": 39.56
+  },
+  {
+    "word": "ahead",
+    "start": 39.56,
+    "end": 39.94
+  },
+  {
+    "word": "of",
+    "start": 39.94,
+    "end": 40.1
+  },
+  {
+    "word": "the",
+    "start": 40.1,
+    "end": 40.26
+  },
+  {
+    "word": "life.",
+    "start": 40.26,
+    "end": 40.56
+  }
+]
